@@ -137,3 +137,11 @@ The repository's figures were hand-drawn in version 1, and two were wrong
 two extractors and used the invented example). All figures are now generated
 from the committed results by `figures/make_figures.py`, and the verifier
 checks them.
+
+## Repository history
+
+Before version 2 was published, the repository's history was rewritten once
+to remove personal and environment details from old versions of files and
+from commit metadata. No result, dataset or pre-registration text changed;
+commit hashes did. [COMMIT_MAP.md](../COMMIT_MAP.md) lists the old and new
+hashes and what was removed.

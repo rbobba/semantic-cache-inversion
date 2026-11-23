@@ -2520,6 +2520,16 @@ still work.
   no longer tracked, like the other 536 reports, and remain in the history
   with section 14. No hypothesis or paper number uses them.
 
+### Repository history
+
+Before version 2 was published, the history was rewritten once to remove
+the author's personal email from commit metadata, and a cloud project
+identifier, an absolute local path and another project's name from old
+versions of files. Dates, messages, order and every pre-registration text
+are unchanged; the frozen-section checks pass on the rewritten history.
+Commit hashes changed: `COMMIT_MAP.md` maps the parent repository's hashes,
+which this log cites, to the new ones and to the ones used before.
+
 ### Still owed
 
 Sections 15 and 16 registered a cost break-even as a reported item; it is
