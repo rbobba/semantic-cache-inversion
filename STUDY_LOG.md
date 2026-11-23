@@ -2511,6 +2511,14 @@ still work.
   descriptions of Krites, Cao and Baral et al. are fixed, as in the paper.
 - `data_human/DATASET.md` is new: how the questions were collected, the
   consent wording the writers saw, and the licence.
+- Three gold sanity-check reports
+  (`results_md/{healthcare,it_support,retail}/extraction/gold/st_BAAI_bge-base-en-v1.5/report.json`)
+  were committed with section 14, before the rule that keeps `results_md`
+  reports out of git. Later code regenerated them with more cache designs,
+  and `REPORTS_SHA256.txt` records the regenerated versions, which were
+  never committed; so the integrity check failed on a fresh clone. They are
+  no longer tracked, like the other 536 reports, and remain in the history
+  with section 14. No hypothesis or paper number uses them.
 
 ### Still owed
 
