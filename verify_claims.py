@@ -1,7 +1,8 @@
-"""Recomputes the numbers the study log cites from the files on disk, and
-checks that the study log still says them.
+"""Recomputes the numbers the study log and the paper cite from the files on
+disk, and checks that they still say them.
 
   python verify_claims.py              every check
+  python verify_claims.py --paper      only the paper, its figures and tables
   python verify_claims.py --only 21    one study-log section (or "integrity")
   python verify_claims.py --deep       also resolve every saved raw.jsonl again
                                        and byte-compare (a few minutes)
@@ -20,9 +21,12 @@ hand-written, so this tolerates its formatting while still catching a changed
 value.
 
 Covered: the integrity of the data, pre-registrations, reports and verdict
-files; and the results tables of sections 7, 8, 10, 12, 13, 19 and 21 with
-their headline sentences. Not covered: numbers quoted in prose elsewhere, and
-section 19's per-domain H-S and signature tables (md_verdicts.py prints them).
+files; the results tables of sections 7, 8, 10, 12, 13, 19 and 21 with
+their headline sentences; and every result in paper/main.tex (each written
+\\cl{key}{text} and recomputed by paper_claims.py), with the figures and
+generated tables, which must match a fresh run of figures/make_figures.py.
+Not covered: numbers quoted in study-log prose elsewhere, and section 19's
+per-domain H-S and signature tables (md_verdicts.py prints them).
 """
 
 from __future__ import annotations
@@ -192,9 +196,31 @@ def val_ci(x: dict) -> list[float]:
 
 # ── integrity ────────────────────────────────────────────────────────────
 
-# Frozen sections: the commit that froze each, and the hash it records, if any.
-FROZEN = {9: "c79d064", 11: "7888f1c", 14: "46270aa", 15: "13add93", 16: "69dce45", 18: "b520b83"}
+# Frozen sections: the commit that froze each, found by its subject line so
+# the check survives any rewrite of commit hashes (COMMIT_MAP.md lists the
+# parent-repository hash the study log cites for each), and the hash each
+# section records, if any.
+FROZEN = {
+    9: "Pre-register real parameter extraction",
+    11: "Extraction results: risk moves to the extractor",
+    14: "Pre-register four-domain generalisation",
+    15: "Pre-register the guarded cache",
+    16: "Pre-register OpenAI as second vendor",
+    18: "Freeze human-question pre-registration",
+}
 RECORDED = {11: "544f3d7e", 16: "8d2c8f51", 18: "af42f97e"}
+
+
+def commit_by_subject(prefix: str) -> str | None:
+    r = subprocess.run(
+        ["git", "log", "--all", "--format=%h %s"],
+        cwd=HERE,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    hits = [line.split(" ", 1)[0] for line in r.stdout.splitlines() if line.split(" ", 1)[-1].startswith(prefix)]
+    return hits[0] if len(set(hits)) == 1 else None
 
 
 def git_show(commit: str, path: str) -> str | None:
@@ -233,10 +259,11 @@ def integrity(c: Checks) -> None:
     # Every frozen section is unchanged since the commit that froze it. A
     # trailing "---" added with the next section is ignored. Section 14's
     # Addendum A (commit ab5fc6b) is the one disclosed addition.
-    for n, commit in FROZEN.items():
-        old = git_show(commit, "README.md")
+    for n, subject in FROZEN.items():
+        commit = commit_by_subject(subject)
+        old = git_show(commit, "README.md") if commit else None
         if old is None:
-            c.emit("SKIP", f"§{n} unchanged since {commit}", "commit not in this repository")
+            c.emit("SKIP", f"§{n} unchanged since freezing", f'no single commit "{subject}…"')
             continue
 
         def norm(s: str) -> str:
@@ -873,8 +900,58 @@ def same_values(old: Path, new: Path) -> None:
     sys.exit(1 if differ or missing else 0)
 
 
+# ── the paper: every \cl{key}{text}, every figure and generated table ─────
+
+CLAIM = re.compile(r"\\cl\{([^{}]+)\}\{([^{}]*)\}")
+# Numbers from other papers are written \ext{...}; they are checked against
+# their sources by hand (RELATED_WORK.md), not against this study's files.
+EXTERNAL = re.compile(r"\\ext\{[^{}]*\}")
+# Design parameters the paper states that are not results: the 0.50 shortlist
+# floor, the coin-toss line, the pre-registered AUC bar, the 1% bar, the
+# 5% error budget, the 0.10 margin of the HQ-F rule and the 95% intervals.
+NOT_RESULTS = {"0.50", "0.5", "0.80", "0.10", "1\\%", "5\\%", "95\\%"}
+
+
+def paper(c: Checks) -> None:
+    import paper_claims
+
+    sys.path.insert(0, str(HERE / "figures"))
+    import make_figures
+
+    want = paper_claims.claims()
+    sources = [HERE / "paper/main.tex", *sorted((HERE / "paper/data").glob("*.tex"))]
+    used, bad = set(), 0
+    for src in sources:
+        body = re.sub(r"(?<!\\)%.*", "", src.read_text(encoding="utf-8"))  # drop comments
+        for key, got in CLAIM.findall(body):
+            got = " ".join(got.split())  # a value may be wrapped across lines
+            used.add(key)
+            if want.get(key) != got:
+                bad += 1
+                c.emit("FAIL", f"paper {src.name}: \\cl{{{key}}}{{{got}}}",
+                       f"the data give {want[key]!r}" if key in want else "unknown key")
+        if src.name != "main.tex":
+            continue  # generated files: checked by regenerating them, below
+        # A result written without \cl would escape this check: list any.
+        bare = EXTERNAL.sub("", CLAIM.sub("", body))
+        loose = sorted(set(re.findall(r"\b\d+(?:\.\d+)?\\%|\b0\.\d+\b", bare)) - NOT_RESULTS)
+        if loose:
+            bad += 1
+            c.emit("FAIL", f"paper {src.name}: results written without \\cl", ", ".join(loose))
+    if not bad:
+        c.emit("PASS", f"paper: all {len(used)} claimed values match the data",
+               f"{len(want) - len(used)} computed keys unused")
+    files = make_figures.outputs()
+    stale = [p.relative_to(HERE).as_posix() for p, content in files.items()
+             if not p.exists() or p.read_text(encoding="utf-8") != content]
+    c.emit("PASS" if not stale else "FAIL",
+           f"figures and generated tables match the data ({len(files)} files)", ", ".join(stale))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--paper", action="store_true",
+                    help="check only the paper, its figures and its generated tables")
     ap.add_argument(
         "--same-values",
         nargs=2,
@@ -903,7 +980,10 @@ def main() -> None:
         "13": s13,
         "19": s19,
         "21": s21,
+        "paper": paper,
     }
+    if a.paper:
+        a.only = "paper"
     if a.deep or a.only == "deep":
         groups["deep"] = deep
     c = Checks()

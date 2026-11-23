@@ -1,14 +1,14 @@
 # Reproducing the study
 
 This is the runbook for checking, recomputing or replaying every result in
-`README.md`. Each step says which hypothesis or table it serves, who can run
+`STUDY_LOG.md` and the paper (`paper/main.tex`). Each step says which hypothesis or table it serves, who can run
 it, and what it costs.
 
 ## Three levels
 
 | Level | What it does | Needs | Time | Must match |
 |---|---|---|---|---|
-| **1. Check** | Recomputes every cited number from the files on disk and checks the README still says it | Python only | minutes | exactly |
+| **1. Check** | Recomputes every cited number from the files on disk and checks the study log and the paper still say it | Python only | minutes | exactly |
 | **2. Recompute** | Rebuilds every report from the committed model outputs and the pinned open models | Python, a CPU, the model downloads | hours | exactly (see below) |
 | **3. Replay** | Calls the extraction and embedding APIs again | Credentials and money | hours | no: a fresh sample, tagged separately |
 
@@ -22,7 +22,7 @@ compared with r1–r3 and **never replaces them**.
 ## Setup
 
 ```powershell
-cd research\semantic-cache-inversion
+cd semantic-cache-inversion
 python -m venv .venv                 # Python 3.11 was used
 .venv\Scripts\activate               # source .venv/bin/activate elsewhere
 pip install -r requirements.txt
@@ -45,14 +45,16 @@ cost hours, though no data.
 |---|---|
 | Datasets (`data*/`) with their manifests | Cached vectors (`**/embeddings_*.npy`, about 2 GB) |
 | Every model answer (`raw.jsonl`), extraction and accuracy file | `results_md/**/report.json` (539 files, about 0.7 MB each). Their hashes are in `results_md/REPORTS_SHA256.txt` |
-| Reports for `results/`, `results_v2/` and `results_human/` | The writers' original sheets (kept outside the repo; their hashes are in `STATUS.md`) |
+| Reports for `results/`, `results_v2/` and `results_human/` | The writers' original sheets (kept outside the repo; their hashes are in `data_human/DATASET.md`) |
 | `results_md/VERDICTS.txt`, `results_human/VERDICTS.txt` and `DETAILS.md` | |
 
 ## Level 1: check
 
 ```powershell
 python verify_claims.py           # every check
+python verify_claims.py --paper   # only the paper: every number in paper/main.tex, every figure and generated table
 python verify_claims.py --deep    # also re-resolve every saved model answer (a few minutes)
+python figures/make_figures.py    # regenerate the figures and the paper's generated tables (--check compares only)
 ```
 
 Expected: `0 failed`. What it checks:
@@ -65,6 +67,12 @@ Expected: `0 failed`. What it checks:
   - Both `VERDICTS.txt` files against a fresh run of the verdict scripts.
 - **Claims.** The results tables of sections 7, 8, 10, 12, 13, 19 and 21, and
   their headline sentences, recomputed from the reports.
+- **Paper.** Every result in `paper/main.tex` is written `\cl{key}{text}`;
+  `paper_claims.py` recomputes each key from the committed files and the
+  check requires the text to match. Any other number in the paper that looks
+  like a result fails the check unless it is a threshold, a bar or another
+  paper's number (marked `\ext{}`). The figures and generated tables must
+  match a fresh run of `figures/make_figures.py`.
 - **`--deep`.** Every `raw.jsonl` is resolved again with the current
   `extract.py` and compared byte for byte with the committed extraction.
 
@@ -120,7 +128,7 @@ the cached ones.
 
 Section 8's A/B intervals came from session code that was never committed.
 The point estimates reproduce exactly; the intervals agree to within 0.015
-(README section 22).
+(study log section 22).
 
 ### 2.3 Real extraction on v1 and v2: sections 9-13
 
@@ -212,12 +220,12 @@ to its own folders and never touches r1–r3:
 | H-N-O, H-S-O (section 16) | `.\run_openai_extractions.ps1 -Tags replay1` | about $1 |
 | HQ-D, HQ-S, HQ-F (section 18) | `.\run_human_extractions.ps1 -Vendor gemini -Tags replay1` | about $1 |
 | | `.\run_human_extractions.ps1 -Vendor openai -Tags replay1` | about $0.50 |
-| Section 8 and G1, commercial embedders | `.\run_embeddings.ps1` (four domains); the `evaluate.py` lines in README section 3 for v1 | cents |
+| Section 8 and G1, commercial embedders | `.\run_embeddings.ps1` (four domains); the `evaluate.py` lines in study log section 3 for v1 | cents |
 | HQ-P, secondary embedders | `.\run_human_embeddings.ps1` | cents |
 | Sections 10 and 13 (v1 and v2 extraction) | `python extract.py --extractor <arm>:<model> --tag replay1 --project <project> --workers 2`, with `--data data_v2 --out results_v2/extraction` for v2 | under $1 per flash-lite run; about $9 for 3.5-flash |
 
 A replay is one tag, so it costs one third of r1–r3. The OpenAI figures come
-from logged token counts (README section 19); the Gemini figures are the
+from logged token counts (study log section 19); the Gemini figures are the
 estimates in the script headers, which were not checked against a bill.
 
 Then evaluate the replay folders exactly as in level 2, naming the tag:
@@ -237,8 +245,8 @@ not the original vectors.
 
 | What | Detail | Where |
 |---|---|---|
-| Section 8's A/B intervals | Computed by session code that was not committed. The points reproduce exactly; the intervals are within 0.015. | README section 22 |
-| Section 11's recorded hash | Taken with the newline after the commands block; sections 16 and 18 without it. The text is unchanged since its freeze commit. | README section 22 |
-| Report paths | Reports made with `--extracted` stored an absolute path until 2026-10-30. That path was rewritten to the study-relative one in all 1,279 such reports, with no other byte changed, and the hashes were updated. | README section 22 |
+| Section 8's A/B intervals | Computed by session code that was not committed. The points reproduce exactly; the intervals are within 0.015. | study log section 22 |
+| Section 11's recorded hash | Taken with the newline after the commands block; sections 16 and 18 without it. The text is unchanged since its freeze commit. | study log section 22 |
+| Report paths | Reports made with `--extracted` stored an absolute path until 2026-10-30. That path was rewritten to the study-relative one in all 1,279 such reports, with no other byte changed, and the hashes were updated. | study log section 22 |
 | Older reports | Current code adds fields to reports made earlier. Every value they hold is unchanged (`--same-values`). | This file, 2.2 |
 | Other hardware | Vectors were bit-identical on the study's machine. A different CPU or BLAS library can change the last bits, which could move a rounded figure by one in its last digit. | — |
