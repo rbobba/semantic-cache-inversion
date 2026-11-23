@@ -23,11 +23,12 @@ their pre-registration text. The chronological order is the proof.
 **If you want the method**, read sections 1 (problem statement), 9
 (extraction pre-registration) and 18 (human-question pre-registration).
 
-**If you want the figures**, four diagrams summarise the key results:
+**If you want the figures**, five figures summarise the key results:
 - [Figure 1](figures/fig1_inversion_concept.svg) — what "inversion" means, in one picture
-- [Figure 2](figures/fig2_comparison_a_heatmap.svg) — comparison A across 15 models and 4 domains
+- [Figure 2](figures/fig2_comparison_a_heatmap.svg) — comparison A across 15 embedding configurations and 4 domains
 - [Figure 3](figures/fig3_auc_coin_toss.svg) — human-question AUC: similarity is a coin toss
-- [Figure 4](figures/fig4_guard_effect.svg) — the full-signature guard: problem → solution → residual risk
+- [Figure 4](figures/fig4_guard_effect.svg) — the full-signature guard on people's wording: correct and wrong reuses
+- [Figure 5](figures/fig5_oracle_bound.svg) — a global threshold against the per-entry oracle
 
 Sections 1–6 are planning documents written before any neural model was run.
 They are part of the pre-registration record and are kept for that reason.
@@ -2353,7 +2354,8 @@ exploratory and does not change a verdict.
 - Three writers, one spec sheet. The sheet showed exact dates beside each
   period, which invited the explicit-date wording, and a writer working
   from a spec writes differently from a person asking freely.
-- The meaning check was done by the author alone, not blind. It was lenient
+- The meaning check was done by the author alone, not blind (corrected in
+  section 23: labelled with the AI assistant, reviewed by the author). It was lenient
   on "the past year" (section 20), and it was written before any extraction.
 - The cache holds the study's synthetic questions, and every query is
   answerable from it. Real traffic has questions with no cached match.
@@ -2425,3 +2427,92 @@ None of these changes a number or a verdict.
    r1–r3. Each now takes `-Tags`, so a replay writes to its own folders.
 
 Mistakes 8 and 9 are in the automated analysis.
+
+---
+
+## 23. Corrections for version 2 of the paper (2026-11-22)
+
+Version 1 of the paper (`paper/`, committed 2026-11-09) was checked number by
+number against this log and the committed files. It had errors that this log
+does not: the study's registered results and verdicts in sections 7–22 stand.
+Version 2 corrects the paper; [paper/ERRATA.md](paper/ERRATA.md) lists every
+correction. This section records what changed in the repository, and the
+one exploratory analysis added for version 2.
+
+### Exploratory: the per-entry oracle on held-out wording
+
+Section 8 reported the per-entry oracle on finance v1 only, where most
+queries share a cached question's wording. Version 1 of the paper presented
+that bound as general. For version 2 the same oracle was read from the
+committed four-domain reports (`report.md`, design `raw_oracle`), on the
+templated and the held-out splits. No model was run.
+
+- Templated wording: 6–20% of all queries, across the 15 configurations and
+  four domains.
+- Held-out wording: 11–39% of all queries (18–73% of those that could be
+  reused); voyage-3-large 33.6–38.8% across the four domains.
+- One global threshold: at most 7.5% anywhere, where 50–61% could be reused.
+
+This was not pre-registered. It narrows the claim: the oracle bound is tight
+when a user repeats a cached question with only the period changed, and
+looser across differently worded questions. `paper_claims.py` computes these
+numbers; `verify_claims.py --paper` checks them.
+
+### The meaning check: who labelled it
+
+Section 21's limits say the meaning check "was done by the author alone".
+That is wrong. As section 18 planned, the AI assistant labelled each question
+against its specification, and the author reviewed the labels before any
+extraction was run (re-confirmed on 2026-11-22). The labels and counts are
+unchanged: 468 Y, 12 N. `data_human/MEANING_CHECK.md` and the paper now say
+so.
+
+### Data files restored to their recorded bytes
+
+Eight files were committed with LF line endings, while their manifests record
+the SHA-256 of the CRLF bytes the generator writes: the six
+`review_sheet.csv` files, `data_v2/human_spec_sheet.csv` and
+`data_md/human_writer_instructions.md`. Their rows were identical, but
+`verify_claims.py` failed seven manifest checks on a fresh clone. Each file
+was rewritten with CRLF line endings only if the result matched its recorded
+hash; all eight did. No content changed.
+
+### The verifier
+
+- **Frozen sections.** The checks that each frozen section is unchanged named
+  the parent repository's commits, so in this repository they reported SKIP.
+  They now find each freezing commit by its subject line, and all six pass.
+- **The paper.** `--paper` checks every result in `paper/main.tex`. Each is
+  written `\cl{key}{text}`; `paper_claims.py` recomputes the key from the
+  committed files. A number that looks like a result but is not marked fails
+  the check. `figures/make_figures.py` regenerates the figures and the
+  paper's generated tables from the data, and the check requires them to
+  match.
+
+### Figures
+
+The four figures added on 2026-11-01 were drawn by hand. Two were wrong:
+- Figure 1 had the cached question and its period swap the wrong way round.
+- Figure 4 combined the two extractor vendors in one panel and illustrated
+  the failure with a date example that is not in the data.
+
+All five figures (one new: the oracle bound) are now generated from the
+committed reports by `figures/make_figures.py`. Figure 2 is a strip chart,
+one dot per configuration; its file keeps its old name so links in this log
+still work.
+
+### Files
+
+- `STATUS.md`, the working handoff note, is removed. Section 18 says the
+  writers' sheet hashes were recorded there; they are now in
+  `data_human/DATASET.md`, as well as `data_human/screen.json`, and the
+  original record stays in the history.
+- `RELATED_WORK.md` is corrected and shortened to the positioning: the
+  descriptions of Krites, Cao and Baral et al. are fixed, as in the paper.
+- `data_human/DATASET.md` is new: how the questions were collected, the
+  consent wording the writers saw, and the licence.
+
+### Still owed
+
+Sections 15 and 16 registered a cost break-even as a reported item; it is
+still not reported. The paper lists it under what was not measured.

@@ -1,8 +1,10 @@
-# Meaning check (README section 18)
+# Meaning check (study log section 18)
 
 Done on 2026-10-30, after `human.py` and before any extraction
 of these questions was run. Each of the 480 questions was read against its
-spec (goal, details, period) in `meaning_check.csv`.
+spec (goal, details, period) in `meaning_check.csv`. The labels were
+produced with an AI assistant and reviewed by the author (study log
+section 23).
 
 **N, the question changes the meaning,** when it asks for something a
 correct answer to the spec would not answer:
