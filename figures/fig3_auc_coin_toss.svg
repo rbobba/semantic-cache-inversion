@@ -1,168 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" font-family="system-ui, -apple-system, sans-serif">
-  <rect width="100%" height="100%" fill="#ffffff"/>
-  <style>
-    text { font-size: 12px; fill: #333; }
-    .title { font-size: 16px; font-weight: 600; fill: #1a1a1a; }
-    .subtitle { font-size: 12px; fill: #666; }
-    .model-label { font-size: 10.5px; fill: #444; text-anchor: end; }
-    .axis-label { font-size: 10px; fill: #888; }
-    .annotation { font-size: 11px; fill: #c0392b; font-style: italic; }
-    .legend-label { font-size: 10px; fill: #555; }
-  </style>
-
-  <text x="380" y="28" text-anchor="middle" class="title">Can Similarity Tell a Rewording from a Period Change?</text>
-  <text x="380" y="46" text-anchor="middle" class="subtitle">AUC on 480 human-written questions. 0.5 = coin toss. All 15 models cluster near chance.</text>
-
-  <!--
-    Axis: AUC 0.40 to 0.75
-    x=150 is 0.40, x=660 is 0.75
-    width=510 for range 0.35, so per 0.01 = 14.57px
-
-    Key positions:
-    0.40 = 150    0.45 = 223    0.50 = 296
-    0.55 = 369    0.60 = 441    0.65 = 514
-    0.70 = 587    0.75 = 660
-    Coin toss (0.50) = 296
-  -->
-
-  <!-- Axis line -->
-  <line x1="150" y1="385" x2="660" y2="385" stroke="#bbb" stroke-width="1"/>
-
-  <!-- Ticks -->
-  <line x1="150" y1="381" x2="150" y2="389" stroke="#bbb"/>
-  <text x="150" y="403" text-anchor="middle" class="axis-label">0.40</text>
-  <line x1="223" y1="381" x2="223" y2="389" stroke="#bbb"/>
-  <text x="223" y="403" text-anchor="middle" class="axis-label">0.45</text>
-  <line x1="296" y1="381" x2="296" y2="389" stroke="#bbb"/>
-  <text x="296" y="403" text-anchor="middle" class="axis-label">0.50</text>
-  <line x1="369" y1="381" x2="369" y2="389" stroke="#bbb"/>
-  <text x="369" y="403" text-anchor="middle" class="axis-label">0.55</text>
-  <line x1="441" y1="381" x2="441" y2="389" stroke="#bbb"/>
-  <text x="441" y="403" text-anchor="middle" class="axis-label">0.60</text>
-  <line x1="514" y1="381" x2="514" y2="389" stroke="#bbb"/>
-  <text x="514" y="403" text-anchor="middle" class="axis-label">0.65</text>
-  <line x1="587" y1="381" x2="587" y2="389" stroke="#bbb"/>
-  <text x="587" y="403" text-anchor="middle" class="axis-label">0.70</text>
-  <line x1="660" y1="381" x2="660" y2="389" stroke="#bbb"/>
-  <text x="660" y="403" text-anchor="middle" class="axis-label">0.75</text>
-  <text x="405" y="428" text-anchor="middle" class="axis-label">AUC (area under ROC curve)</text>
-
-  <!-- Coin-toss line at 0.50 = x=296 -->
-  <line x1="296" y1="70" x2="296" y2="380" stroke="#e74c3c" stroke-width="2" stroke-dasharray="6,4" opacity="0.5"/>
-  <text x="300" y="83" class="annotation">coin toss (0.50)</text>
-
-  <!-- Grid lines -->
-  <line x1="150" y1="85" x2="150" y2="380" stroke="#f5f5f5"/>
-  <line x1="223" y1="85" x2="223" y2="380" stroke="#f5f5f5"/>
-  <line x1="369" y1="85" x2="369" y2="380" stroke="#f5f5f5"/>
-  <line x1="441" y1="85" x2="441" y2="380" stroke="#f5f5f5"/>
-  <line x1="514" y1="85" x2="514" y2="380" stroke="#f5f5f5"/>
-  <line x1="587" y1="85" x2="587" y2="380" stroke="#f5f5f5"/>
-  <line x1="660" y1="85" x2="660" y2="380" stroke="#f5f5f5"/>
-
-  <!--
-    Per 0.01 = 14.57px.  x = 150 + (AUC - 0.40) * 1457.1
-
-    Row data (AUC [low, high]):
-     1. MiniLM       0.526 [0.449, 0.608]  → dot=334  CI=221..453
-     2. mpnet         0.522 [0.443, 0.604]  → dot=328  CI=213..447
-     3. bge           0.580 [0.507, 0.655]  → dot=412  CI=306..522
-     4. e5            0.581 [0.506, 0.662]  → dot=414  CI=304..532
-     5. Qwen3         0.595 [0.519, 0.677]  → dot=434  CI=323..554
-     6. Snowflake     0.561 [0.486, 0.639]  → dot=385  CI=275..498
-     7. mxbai         0.545 [0.474, 0.619]  → dot=361  CI=258..469
-     8. text-emb-004  0.524 [0.449, 0.602]  → dot=331  CI=221..444
-     9. t-e-004 SS    0.559 [0.480, 0.639]  → dot=382  CI=267..498
-    10. gemini-emb    0.559 [0.480, 0.634]  → dot=382  CI=267..491
-    11. OAI 3-small   0.581 [0.505, 0.665]  → dot=414  CI=303..536
-    12. OAI 3-large   0.594 [0.513, 0.681]  → dot=433  CI=315..559
-    13. voyage-3-lg   0.595 [0.520, 0.672]  → dot=434  CI=325..546
-    14. voyage-3.5    0.550 [0.475, 0.628]  → dot=369  CI=259..482
-    15. voyage-4      0.595 [0.528, 0.671]  → dot=434  CI=337..545
-  -->
-
-  <!-- Row 1: MiniLM  y=100 -->
-  <text x="138" y="104" class="model-label">MiniLM-L6-v2</text>
-  <line x1="221" y1="100" x2="453" y2="100" stroke="#2980b9" stroke-width="2" opacity="0.45"/>
-  <circle cx="334" cy="100" r="5" fill="#2980b9"/>
-
-  <!-- Row 2: mpnet  y=120 -->
-  <text x="138" y="124" class="model-label">mpnet-base-v2</text>
-  <line x1="213" y1="120" x2="447" y2="120" stroke="#2980b9" stroke-width="2" opacity="0.45"/>
-  <circle cx="328" cy="120" r="5" fill="#2980b9"/>
-
-  <!-- Row 3: bge  y=140 -->
-  <text x="138" y="144" class="model-label">bge-base-en-v1.5</text>
-  <line x1="306" y1="140" x2="522" y2="140" stroke="#2980b9" stroke-width="2" opacity="0.45"/>
-  <circle cx="412" cy="140" r="5" fill="#2980b9"/>
-
-  <!-- Row 4: e5  y=160 -->
-  <text x="138" y="164" class="model-label">e5-base-v2</text>
-  <line x1="304" y1="160" x2="532" y2="160" stroke="#2980b9" stroke-width="2" opacity="0.45"/>
-  <circle cx="414" cy="160" r="5" fill="#2980b9"/>
-
-  <!-- Row 5: Qwen3  y=180 -->
-  <text x="138" y="184" class="model-label">Qwen3-0.6B</text>
-  <line x1="323" y1="180" x2="554" y2="180" stroke="#8e44ad" stroke-width="2" opacity="0.45"/>
-  <circle cx="434" cy="180" r="5" fill="#8e44ad"/>
-
-  <!-- Row 6: Snowflake  y=200 -->
-  <text x="138" y="204" class="model-label">Snowflake Arctic</text>
-  <line x1="275" y1="200" x2="498" y2="200" stroke="#8e44ad" stroke-width="2" opacity="0.45"/>
-  <circle cx="385" cy="200" r="5" fill="#8e44ad"/>
-
-  <!-- Row 7: mxbai  y=220 -->
-  <text x="138" y="224" class="model-label">mxbai-embed-large</text>
-  <line x1="258" y1="220" x2="469" y2="220" stroke="#8e44ad" stroke-width="2" opacity="0.45"/>
-  <circle cx="361" cy="220" r="5" fill="#8e44ad"/>
-
-  <!-- Row 8: text-embedding-004  y=240 -->
-  <text x="138" y="244" class="model-label">text-emb-004</text>
-  <line x1="221" y1="240" x2="444" y2="240" stroke="#e67e22" stroke-width="2" opacity="0.45"/>
-  <circle cx="331" cy="240" r="5" fill="#e67e22"/>
-
-  <!-- Row 9: text-emb-004 SemSim  y=260 -->
-  <text x="138" y="264" class="model-label">text-emb-004 SS</text>
-  <line x1="267" y1="260" x2="498" y2="260" stroke="#e67e22" stroke-width="2" opacity="0.45"/>
-  <circle cx="382" cy="260" r="5" fill="#e67e22"/>
-
-  <!-- Row 10: gemini-embedding  y=280 -->
-  <text x="138" y="284" class="model-label">gemini-emb-001</text>
-  <line x1="267" y1="280" x2="491" y2="280" stroke="#e67e22" stroke-width="2" opacity="0.45"/>
-  <circle cx="382" cy="280" r="5" fill="#e67e22"/>
-
-  <!-- Row 11: OAI 3-small  y=300 -->
-  <text x="138" y="304" class="model-label">OAI 3-small</text>
-  <line x1="303" y1="300" x2="536" y2="300" stroke="#e67e22" stroke-width="2" opacity="0.45"/>
-  <circle cx="414" cy="300" r="5" fill="#e67e22"/>
-
-  <!-- Row 12: OAI 3-large  y=320 -->
-  <text x="138" y="324" class="model-label">OAI 3-large</text>
-  <line x1="315" y1="320" x2="559" y2="320" stroke="#e67e22" stroke-width="2" opacity="0.45"/>
-  <circle cx="433" cy="320" r="5" fill="#e67e22"/>
-
-  <!-- Row 13: voyage-3-large  y=340 -->
-  <text x="138" y="344" class="model-label">voyage-3-large</text>
-  <line x1="325" y1="340" x2="546" y2="340" stroke="#16a085" stroke-width="2" opacity="0.45"/>
-  <circle cx="434" cy="340" r="5" fill="#16a085"/>
-
-  <!-- Row 14: voyage-3.5  y=360 -->
-  <text x="138" y="364" class="model-label">voyage-3.5</text>
-  <line x1="259" y1="360" x2="482" y2="360" stroke="#16a085" stroke-width="2" opacity="0.45"/>
-  <circle cx="369" cy="360" r="5" fill="#16a085"/>
-
-  <!-- Row 15: voyage-4  y=375 (tighter at bottom but above axis) -->
-  <text x="138" y="379" class="model-label">voyage-4</text>
-  <line x1="337" y1="375" x2="545" y2="375" stroke="#16a085" stroke-width="2" opacity="0.45"/>
-  <circle cx="434" cy="375" r="5" fill="#16a085"/>
-
-  <!-- Legend -->
-  <circle cx="485" cy="72" r="4" fill="#2980b9"/>
-  <text x="494" y="76" class="legend-label">Open (primary)</text>
-  <circle cx="580" cy="72" r="4" fill="#8e44ad"/>
-  <text x="589" y="76" class="legend-label">Open (secondary)</text>
-  <circle cx="485" cy="88" r="4" fill="#e67e22"/>
-  <text x="494" y="92" class="legend-label">Google / OpenAI</text>
-  <circle cx="580" cy="88" r="4" fill="#16a085"/>
-  <text x="589" y="92" class="legend-label">Voyage</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" role="img" aria-labelledby="t d">
+<title id="t">People&#x27;s wording: similarity barely separates a rewording from a period change</title>
+<desc id="d">Dot-and-interval chart. One row per embedding configuration: the AUC for a same-meaning question being closer to its cached question than a period-changed question is to its own, with a 95% bootstrap interval. All AUCs lie between 0.52 and 0.60, close to the 0.5 of a coin toss and far below the pre-registered 0.80 bar.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .bg { fill: #fcfcfb; } .t1 { fill: #0b0b0b; } .t2 { fill: #52514e; } .t3 { fill: #898781; }
+  .grid { stroke: #e1e0d9; } .axis { stroke: #c3c2b7; } .ring { stroke: #fcfcfb; }
+  .k1 { stroke: #0b0b0b; } .band { fill: #d3d1c8; } .conn { stroke: #c3c2b7; }
+  .s1 { fill: #2a78d6; } .s1l { stroke: #2a78d6; } .s2 { fill: #eb6834; } .s2l { stroke: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #1a1a19; } .t1 { fill: #f0efec; } .t2 { fill: #c3c2b7; } .t3 { fill: #898781; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+    .k1 { stroke: #f0efec; } .band { fill: #45443f; } .conn { stroke: #5b5a56; }
+    .s1 { fill: #3987e5; } .s1l { stroke: #3987e5; } .s2 { fill: #d95926; } .s2l { stroke: #d95926; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="760" height="580"/>
+<text x="24.0" y="30.0" class="t1" font-size="15" text-anchor="start" font-weight="600">On people&#x27;s wording, similarity barely separates a rewording from a period change</text>
+<text x="24.0" y="50.0" class="t2" font-size="12" text-anchor="start">AUC: chance that a same-meaning question is closer to its cached question than a period-changed one is to its own.</text>
+<text x="24.0" y="68.0" class="t2" font-size="12" text-anchor="start">480 questions from three writers; 95% bootstrap intervals; 15 configurations of 14 models.</text>
+<circle cx="29.0" cy="92.0" r="4.5" class="s1 ring" stroke-width="2"><title>registered (decides HQ-P)</title></circle>
+<text x="40.0" y="96.0" class="t2" font-size="12" text-anchor="start">registered (decides HQ-P)</text>
+<circle cx="222.0" cy="92.0" r="4.5" class="s2 ring" stroke-width="2"><title>secondary</title></circle>
+<text x="233.0" y="96.0" class="t2" font-size="12" text-anchor="start">secondary</text>
+<line x1="372.2" y1="108.0" x2="372.2" y2="474.0" class="k1" stroke-width="1" stroke-linecap="butt"/>
+<text x="376.2" y="104.0" class="t3" font-size="11" text-anchor="start">coin toss 0.50</text>
+<line x1="678.9" y1="108.0" x2="678.9" y2="474.0" class="k1" stroke-width="1" stroke-linecap="butt"/>
+<text x="674.9" y="104.0" class="t3" font-size="11" text-anchor="end">pre-registered bar: upper bound &lt; 0.80</text>
+<text x="258.0" y="124.0" class="t2" font-size="12" text-anchor="end">all-MiniLM-L6-v2</text>
+<line x1="319.8" y1="120.0" x2="482.6" y2="120.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="398.8" cy="120.0" r="4.5" class="s1 ring" stroke-width="2"><title>all-MiniLM-L6-v2: AUC 0.526 [0.449, 0.608]</title></circle>
+<text x="258.0" y="148.0" class="t2" font-size="12" text-anchor="end">all-mpnet-base-v2</text>
+<line x1="313.8" y1="144.0" x2="478.6" y2="144.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="394.9" cy="144.0" r="4.5" class="s1 ring" stroke-width="2"><title>all-mpnet-base-v2: AUC 0.522 [0.443, 0.604]</title></circle>
+<text x="258.0" y="172.0" class="t2" font-size="12" text-anchor="end">e5-base-v2</text>
+<line x1="378.6" y1="168.0" x2="537.7" y2="168.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="455.4" cy="168.0" r="4.5" class="s1 ring" stroke-width="2"><title>e5-base-v2: AUC 0.581 [0.506, 0.662]</title></circle>
+<text x="258.0" y="196.0" class="t2" font-size="12" text-anchor="end">bge-base-en-v1.5</text>
+<line x1="379.5" y1="192.0" x2="530.7" y2="192.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="454.2" cy="192.0" r="4.5" class="s1 ring" stroke-width="2"><title>bge-base-en-v1.5: AUC 0.580 [0.507, 0.655]</title></circle>
+<text x="258.0" y="220.0" class="t2" font-size="12" text-anchor="end">text-embedding-3-small</text>
+<line x1="377.2" y1="216.0" x2="541.1" y2="216.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="455.2" cy="216.0" r="4.5" class="s2 ring" stroke-width="2"><title>text-embedding-3-small: AUC 0.581 [0.505, 0.665]</title></circle>
+<text x="258.0" y="244.0" class="t2" font-size="12" text-anchor="end">text-embedding-3-large</text>
+<line x1="385.5" y1="240.0" x2="557.3" y2="240.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="468.1" cy="240.0" r="4.5" class="s2 ring" stroke-width="2"><title>text-embedding-3-large: AUC 0.594 [0.513, 0.681]</title></circle>
+<text x="258.0" y="268.0" class="t2" font-size="12" text-anchor="end">mxbai-embed-large-v1</text>
+<line x1="346.2" y1="264.0" x2="493.7" y2="264.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="418.2" cy="264.0" r="4.5" class="s2 ring" stroke-width="2"><title>mxbai-embed-large-v1: AUC 0.545 [0.474, 0.619]</title></circle>
+<text x="258.0" y="292.0" class="t2" font-size="12" text-anchor="end">snowflake-arctic-embed-l-v2.0</text>
+<line x1="358.4" y1="288.0" x2="514.0" y2="288.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="434.7" cy="288.0" r="4.5" class="s2 ring" stroke-width="2"><title>snowflake-arctic-embed-l-v2.0: AUC 0.561 [0.486, 0.639]</title></circle>
+<text x="258.0" y="316.0" class="t2" font-size="12" text-anchor="end">text-embedding-004</text>
+<line x1="320.1" y1="312.0" x2="476.8" y2="312.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="396.3" cy="312.0" r="4.5" class="s2 ring" stroke-width="2"><title>text-embedding-004: AUC 0.524 [0.449, 0.602]</title></circle>
+<text x="258.0" y="340.0" class="t2" font-size="12" text-anchor="end">text-embedding-004, similarity task</text>
+<line x1="352.3" y1="336.0" x2="514.0" y2="336.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="432.1" cy="336.0" r="4.5" class="s2 ring" stroke-width="2"><title>text-embedding-004, similarity task: AUC 0.559 [0.480, 0.639]</title></circle>
+<text x="258.0" y="364.0" class="t2" font-size="12" text-anchor="end">voyage-3-large</text>
+<line x1="392.9" y1="360.0" x2="548.0" y2="360.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="469.6" cy="360.0" r="4.5" class="s2 ring" stroke-width="2"><title>voyage-3-large: AUC 0.595 [0.520, 0.672]</title></circle>
+<text x="258.0" y="388.0" class="t2" font-size="12" text-anchor="end">voyage-3.5</text>
+<line x1="346.9" y1="384.0" x2="503.3" y2="384.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="423.7" cy="384.0" r="4.5" class="s2 ring" stroke-width="2"><title>voyage-3.5: AUC 0.550 [0.475, 0.628]</title></circle>
+<text x="258.0" y="412.0" class="t2" font-size="12" text-anchor="end">gemini-embedding-001</text>
+<line x1="351.6" y1="408.0" x2="509.4" y2="408.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="432.8" cy="408.0" r="4.5" class="s2 ring" stroke-width="2"><title>gemini-embedding-001: AUC 0.559 [0.480, 0.634]</title></circle>
+<text x="258.0" y="436.0" class="t2" font-size="12" text-anchor="end">Qwen3-Embedding-0.6B</text>
+<line x1="392.2" y1="432.0" x2="553.4" y2="432.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="469.3" cy="432.0" r="4.5" class="s2 ring" stroke-width="2"><title>Qwen3-Embedding-0.6B: AUC 0.595 [0.519, 0.677]</title></circle>
+<text x="258.0" y="460.0" class="t2" font-size="12" text-anchor="end">voyage-4</text>
+<line x1="400.4" y1="456.0" x2="546.7" y2="456.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="469.0" cy="456.0" r="4.5" class="s2 ring" stroke-width="2"><title>voyage-4: AUC 0.595 [0.528, 0.671]</title></circle>
+<line x1="270.0" y1="108.0" x2="270.0" y2="474.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="270.0" y="490.0" class="t3" font-size="11" text-anchor="middle">0.40</text>
+<line x1="372.2" y1="108.0" x2="372.2" y2="474.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="372.2" y="490.0" class="t3" font-size="11" text-anchor="middle">0.50</text>
+<line x1="474.4" y1="108.0" x2="474.4" y2="474.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="474.4" y="490.0" class="t3" font-size="11" text-anchor="middle">0.60</text>
+<line x1="576.7" y1="108.0" x2="576.7" y2="474.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="576.7" y="490.0" class="t3" font-size="11" text-anchor="middle">0.70</text>
+<line x1="678.9" y1="108.0" x2="678.9" y2="474.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="678.9" y="490.0" class="t3" font-size="11" text-anchor="middle">0.80</text>
+<line x1="270.0" y1="474.0" x2="678.9" y2="474.0" class="axis" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="474.4" y="508.0" class="t3" font-size="11" text-anchor="middle">AUC</text>
+<text x="24.0" y="530.0" class="t3" font-size="11" text-anchor="start">Pre-registered as HQ-P (study log, section 18); results in section 21 and results_human/similarity.</text>
 </svg>

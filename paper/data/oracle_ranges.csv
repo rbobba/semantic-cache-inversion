@@ -1,0 +1,10 @@
+dataset,global_min,global_max,oracle_min,oracle_max,possible
+"Finance v1, templated",0.0016,0.0626,0.0642,0.1683,0.5317
+"Finance, templated",0.0000,0.0754,0.0660,0.1988,0.5081
+"Finance, held-out",0.0000,0.0342,0.2011,0.3397,0.5047
+"Retail, templated",0.0000,0.0467,0.0863,0.2049,0.5373
+"Retail, held-out",0.0000,0.0564,0.1858,0.3883,0.5344
+"Healthcare, templated",0.0000,0.0351,0.0558,0.1946,0.5598
+"Healthcare, held-out",0.0000,0.0095,0.1603,0.3569,0.5534
+"IT support, templated",0.0000,0.0353,0.0761,0.1848,0.6147
+"IT support, held-out",0.0024,0.0386,0.1087,0.3768,0.6039

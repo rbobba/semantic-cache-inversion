@@ -1,107 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" font-family="system-ui, -apple-system, sans-serif">
-  <rect width="100%" height="100%" fill="#ffffff"/>
-  <style>
-    text { font-size: 12px; fill: #333; }
-    .title { font-size: 16px; font-weight: 600; fill: #1a1a1a; }
-    .subtitle { font-size: 12px; fill: #666; }
-    .section-title { font-size: 13px; font-weight: 600; fill: #1a1a1a; }
-    .label { font-size: 10.5px; fill: #444; }
-    .val { font-size: 11px; font-weight: 600; }
-    .domain-label { font-size: 11px; fill: #555; font-weight: 500; }
-    .small { font-size: 9.5px; fill: #888; }
-  </style>
-
-  <text x="360" y="28" text-anchor="middle" class="title">From Problem to Solution: The Full-Signature Guard</text>
-  <text x="360" y="46" text-anchor="middle" class="subtitle">480 human-written questions, two extractor vendors, results across four domains</text>
-
-  <!-- Column 1: The Problem -->
-  <rect x="20" y="65" width="220" height="30" rx="4" fill="#e74c3c" opacity="0.1"/>
-  <text x="130" y="85" text-anchor="middle" class="section-title" fill="#c0392b">Similarity Threshold</text>
-  <text x="130" y="102" text-anchor="middle" class="small">AUC for separating rewordings</text>
-  <text x="130" y="114" text-anchor="middle" class="small">from period changes</text>
-
-  <text x="30" y="142" class="domain-label">Finance</text>
-  <rect x="120" y="130" width="100" height="18" rx="3" fill="#e74c3c" opacity="0.15"/>
-  <text x="170" y="143" text-anchor="middle" class="val" fill="#c0392b">0.55–0.62</text>
-
-  <text x="30" y="168" class="domain-label">Retail</text>
-  <rect x="120" y="156" width="100" height="18" rx="3" fill="#e74c3c" opacity="0.15"/>
-  <text x="170" y="169" text-anchor="middle" class="val" fill="#c0392b">0.47–0.64</text>
-
-  <text x="30" y="194" class="domain-label">Healthcare</text>
-  <rect x="120" y="182" width="100" height="18" rx="3" fill="#e74c3c" opacity="0.15"/>
-  <text x="170" y="195" text-anchor="middle" class="val" fill="#c0392b">0.57–0.74</text>
-
-  <text x="30" y="220" class="domain-label">IT Support</text>
-  <rect x="120" y="208" width="100" height="18" rx="3" fill="#e74c3c" opacity="0.15"/>
-  <text x="170" y="221" text-anchor="middle" class="val" fill="#c0392b">0.37–0.55</text>
-
-  <text x="130" y="250" text-anchor="middle" class="label" fill="#c0392b">Coin-toss performance.</text>
-  <text x="130" y="264" text-anchor="middle" class="label" fill="#c0392b">Cannot tell them apart.</text>
-
-  <!-- Arrow 1 (simple triangle, no marker) -->
-  <line x1="248" y1="175" x2="265" y2="175" stroke="#999" stroke-width="2"/>
-  <polygon points="265,170 275,175 265,180" fill="#999"/>
-
-  <!-- Column 2: The Solution -->
-  <rect x="280" y="65" width="215" height="30" rx="4" fill="#27ae60" opacity="0.1"/>
-  <text x="388" y="85" text-anchor="middle" class="section-title" fill="#27ae60">Full-Signature Guard</text>
-  <text x="388" y="102" text-anchor="middle" class="small">Correct reuse (%) and wrong reuses</text>
-  <text x="388" y="114" text-anchor="middle" class="small">best vendor shown</text>
-
-  <text x="290" y="142" class="domain-label">Finance</text>
-  <rect x="378" y="130" width="55" height="18" rx="3" fill="#27ae60" opacity="0.15"/>
-  <text x="405" y="143" text-anchor="middle" class="val" fill="#27ae60">93%</text>
-  <text x="442" y="143" class="label">1 wrong</text>
-
-  <text x="290" y="168" class="domain-label">Retail</text>
-  <rect x="378" y="156" width="55" height="18" rx="3" fill="#27ae60" opacity="0.25"/>
-  <text x="405" y="169" text-anchor="middle" class="val" fill="#27ae60">97%</text>
-  <text x="442" y="169" class="label" fill="#27ae60" font-weight="600">0 wrong</text>
-
-  <text x="290" y="194" class="domain-label">Healthcare</text>
-  <rect x="378" y="182" width="55" height="18" rx="3" fill="#27ae60" opacity="0.15"/>
-  <text x="405" y="195" text-anchor="middle" class="val" fill="#27ae60">89%</text>
-  <text x="442" y="195" class="label">3–8 wrong</text>
-
-  <text x="290" y="220" class="domain-label">IT Support</text>
-  <rect x="378" y="208" width="55" height="18" rx="3" fill="#27ae60" opacity="0.15"/>
-  <text x="405" y="221" text-anchor="middle" class="val" fill="#27ae60">86%</text>
-  <text x="442" y="221" class="label">0–4 wrong</text>
-
-  <text x="388" y="250" text-anchor="middle" class="label" fill="#27ae60">vs. exact-key cache:</text>
-  <text x="388" y="264" text-anchor="middle" class="label" fill="#27ae60">only 1–33% correct reuse</text>
-
-  <!-- Arrow 2 (simple triangle, no marker) -->
-  <line x1="500" y1="175" x2="517" y2="175" stroke="#999" stroke-width="2"/>
-  <polygon points="517,170 527,175 517,180" fill="#999"/>
-
-  <!-- Column 3: Residual Risk -->
-  <rect x="532" y="65" width="175" height="30" rx="4" fill="#e67e22" opacity="0.1"/>
-  <text x="620" y="85" text-anchor="middle" class="section-title" fill="#e67e22">Residual Risk</text>
-  <text x="620" y="102" text-anchor="middle" class="small">What the guard cannot catch</text>
-
-  <rect x="540" y="125" width="160" height="55" rx="6" fill="#e67e22" opacity="0.08"/>
-  <rect x="540" y="125" width="160" height="55" rx="6" fill="none" stroke="#e67e22" stroke-width="1" opacity="0.3"/>
-  <text x="620" y="145" text-anchor="middle" class="label" fill="#e67e22" font-weight="600">"The past year"</text>
-  <text x="620" y="162" text-anchor="middle" class="small" fill="#e67e22">Rolling 12 months vs calendar year</text>
-  <text x="620" y="175" text-anchor="middle" class="small" fill="#e67e22">produces wrong SQL silently</text>
-
-  <rect x="540" y="190" width="160" height="45" rx="6" fill="#e67e22" opacity="0.08"/>
-  <rect x="540" y="190" width="160" height="45" rx="6" fill="none" stroke="#e67e22" stroke-width="1" opacity="0.3"/>
-  <text x="620" y="208" text-anchor="middle" class="label" fill="#e67e22" font-weight="600">Explicit date ranges</text>
-  <text x="620" y="224" text-anchor="middle" class="small" fill="#e67e22">"From Jan 15 to Mar 1"</text>
-
-  <rect x="540" y="245" width="160" height="30" rx="6" fill="#e67e22" opacity="0.08"/>
-  <rect x="540" y="245" width="160" height="30" rx="6" fill="none" stroke="#e67e22" stroke-width="1" opacity="0.3"/>
-  <text x="620" y="265" text-anchor="middle" class="small" fill="#e67e22">No signature or threshold catches these</text>
-
-  <!-- Bottom summary bar -->
-  <rect x="20" y="300" width="690" height="105" rx="8" fill="#f8f9fa" stroke="#ddd"/>
-
-  <text x="360" y="325" text-anchor="middle" class="section-title">The story in one sentence</text>
-
-  <text x="40" y="350" class="label">1. Similarity thresholds cannot distinguish rewordings from period changes (AUC 0.52–0.58, all 15 models).</text>
-  <text x="40" y="370" class="label">2. Extracting operation, measure, grouping and exclusion as a cache key: 80–97% correct reuse, near-zero errors.</text>
-  <text x="40" y="390" class="label">3. The remaining risk is the period value itself: "the past year" and explicit dates defeat every design tested.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d">
+<title id="t">People&#x27;s wording: the full-signature cache</title>
+<desc id="d">Two panels. Left: share of each domain&#x27;s questions the full-signature cache reuses correctly, for each extractor, against the exact-key cache&#x27;s range in gray. Right: wrong reuses per domain (out of about 100 to 120 reuses), with the 1% bar near one reuse.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .bg { fill: #fcfcfb; } .t1 { fill: #0b0b0b; } .t2 { fill: #52514e; } .t3 { fill: #898781; }
+  .grid { stroke: #e1e0d9; } .axis { stroke: #c3c2b7; } .ring { stroke: #fcfcfb; }
+  .k1 { stroke: #0b0b0b; } .band { fill: #d3d1c8; } .conn { stroke: #c3c2b7; }
+  .s1 { fill: #2a78d6; } .s1l { stroke: #2a78d6; } .s2 { fill: #eb6834; } .s2l { stroke: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #1a1a19; } .t1 { fill: #f0efec; } .t2 { fill: #c3c2b7; } .t3 { fill: #898781; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+    .k1 { stroke: #f0efec; } .band { fill: #45443f; } .conn { stroke: #5b5a56; }
+    .s1 { fill: #3987e5; } .s1l { stroke: #3987e5; } .s2 { fill: #d95926; } .s2l { stroke: #d95926; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="760" height="400"/>
+<text x="24.0" y="30.0" class="t1" font-size="15" text-anchor="start" font-weight="600">On people&#x27;s wording: high correct reuse, but misread periods still cause wrong reuses</text>
+<text x="24.0" y="50.0" class="t2" font-size="12" text-anchor="start">Full-signature cache on 480 questions; line = range over 3 runs x 4 registered embedders, dot = highest. Gray: exact-key cache.</text>
+<circle cx="29.0" cy="74.0" r="4.5" class="s1 ring" stroke-width="2"><title>gemini-3.1-flash-lite</title></circle>
+<text x="40.0" y="78.0" class="t2" font-size="12" text-anchor="start">gemini-3.1-flash-lite</text>
+<circle cx="195.6" cy="74.0" r="4.5" class="s2 ring" stroke-width="2"><title>gpt-6-luna</title></circle>
+<text x="206.6" y="78.0" class="t2" font-size="12" text-anchor="start">gpt-6-luna</text>
+<text x="130.0" y="102.0" class="t2" font-size="12" text-anchor="start" font-weight="600">Correct reuse (share of questions)</text>
+<text x="500.0" y="102.0" class="t2" font-size="12" text-anchor="start" font-weight="600">Wrong reuses (count)</text>
+<text x="118.0" y="128.0" class="t2" font-size="12" text-anchor="end">Finance</text>
+<rect x="158.4" y="119.0" width="49.1" height="10.0" rx="4" class="band"><title>Finance: exact-key cache 0.09–0.25</title></rect>
+<text x="213.5" y="128.0" class="t3" font-size="11" text-anchor="start">exact-key cache</text>
+<line x1="416.8" y1="117.0" x2="416.8" y2="117.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="416.8" cy="117.0" r="4.5" class="s1 ring" stroke-width="2"><title>Finance, flash-lite: correct reuse 0.93–0.93</title></circle>
+<line x1="684.0" y1="117.0" x2="684.0" y2="117.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="684.0" cy="117.0" r="4.5" class="s1 ring" stroke-width="2"><title>Finance, flash-lite: wrong reuses 8–8</title></circle>
+<line x1="380.6" y1="131.0" x2="388.3" y2="131.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="388.3" cy="131.0" r="4.5" class="s2 ring" stroke-width="2"><title>Finance, gpt-6-luna: correct reuse 0.81–0.83</title></circle>
+<line x1="523.0" y1="131.0" x2="523.0" y2="131.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="523.0" cy="131.0" r="4.5" class="s2 ring" stroke-width="2"><title>Finance, gpt-6-luna: wrong reuses 1–1</title></circle>
+<text x="118.0" y="180.0" class="t2" font-size="12" text-anchor="end">Retail</text>
+<rect x="153.2" y="171.0" width="49.1" height="10.0" rx="4" class="band"><title>Retail: exact-key cache 0.07–0.23</title></rect>
+<line x1="432.2" y1="169.0" x2="432.2" y2="169.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="432.2" cy="169.0" r="4.5" class="s1 ring" stroke-width="2"><title>Retail, flash-lite: correct reuse 0.97–0.97</title></circle>
+<line x1="500.0" y1="169.0" x2="523.0" y2="169.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="523.0" cy="169.0" r="4.5" class="s1 ring" stroke-width="2"><title>Retail, flash-lite: wrong reuses 0–1</title></circle>
+<line x1="390.9" y1="183.0" x2="393.5" y2="183.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="393.5" cy="183.0" r="4.5" class="s2 ring" stroke-width="2"><title>Retail, gpt-6-luna: correct reuse 0.84–0.85</title></circle>
+<line x1="500.0" y1="183.0" x2="546.0" y2="183.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="546.0" cy="183.0" r="4.5" class="s2 ring" stroke-width="2"><title>Retail, gpt-6-luna: wrong reuses 0–2</title></circle>
+<text x="118.0" y="232.0" class="t2" font-size="12" text-anchor="end">Healthcare</text>
+<rect x="161.0" y="223.0" width="72.3" height="10.0" rx="4" class="band"><title>Healthcare: exact-key cache 0.10–0.33</title></rect>
+<line x1="403.8" y1="221.0" x2="406.4" y2="221.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="406.4" cy="221.0" r="4.5" class="s1 ring" stroke-width="2"><title>Healthcare, flash-lite: correct reuse 0.88–0.89</title></circle>
+<line x1="661.0" y1="221.0" x2="684.0" y2="221.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="684.0" cy="221.0" r="4.5" class="s1 ring" stroke-width="2"><title>Healthcare, flash-lite: wrong reuses 7–8</title></circle>
+<line x1="378.0" y1="235.0" x2="380.6" y2="235.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="380.6" cy="235.0" r="4.5" class="s2 ring" stroke-width="2"><title>Healthcare, gpt-6-luna: correct reuse 0.80–0.81</title></circle>
+<line x1="569.0" y1="235.0" x2="615.0" y2="235.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="615.0" cy="235.0" r="4.5" class="s2 ring" stroke-width="2"><title>Healthcare, gpt-6-luna: wrong reuses 3–5</title></circle>
+<text x="118.0" y="284.0" class="t2" font-size="12" text-anchor="end">IT support</text>
+<rect x="132.6" y="275.0" width="28.4" height="10.0" rx="4" class="band"><title>IT support: exact-key cache 0.01–0.10</title></rect>
+<line x1="393.5" y1="273.0" x2="396.1" y2="273.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="396.1" cy="273.0" r="4.5" class="s1 ring" stroke-width="2"><title>IT support, flash-lite: correct reuse 0.85–0.86</title></circle>
+<line x1="592.0" y1="273.0" x2="592.0" y2="273.0" class="s1l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="592.0" cy="273.0" r="4.5" class="s1 ring" stroke-width="2"><title>IT support, flash-lite: wrong reuses 4–4</title></circle>
+<line x1="380.6" y1="287.0" x2="385.8" y2="287.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="385.8" cy="287.0" r="4.5" class="s2 ring" stroke-width="2"><title>IT support, gpt-6-luna: correct reuse 0.81–0.82</title></circle>
+<line x1="500.0" y1="287.0" x2="523.0" y2="287.0" class="s2l" stroke-width="2" stroke-linecap="round"/>
+<circle cx="523.0" cy="287.0" r="4.5" class="s2 ring" stroke-width="2"><title>IT support, gpt-6-luna: wrong reuses 0–1</title></circle>
+<line x1="130.0" y1="112.0" x2="130.0" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="130.0" y="326.0" class="t3" font-size="11" text-anchor="middle">0.00</text>
+<line x1="207.5" y1="112.0" x2="207.5" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="207.5" y="326.0" class="t3" font-size="11" text-anchor="middle">0.25</text>
+<line x1="285.0" y1="112.0" x2="285.0" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="285.0" y="326.0" class="t3" font-size="11" text-anchor="middle">0.50</text>
+<line x1="362.5" y1="112.0" x2="362.5" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="362.5" y="326.0" class="t3" font-size="11" text-anchor="middle">0.75</text>
+<line x1="440.0" y1="112.0" x2="440.0" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="440.0" y="326.0" class="t3" font-size="11" text-anchor="middle">1.00</text>
+<line x1="130.0" y1="310.0" x2="440.0" y2="310.0" class="axis" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="285.0" y="344.0" class="t3" font-size="11" text-anchor="middle"></text>
+<line x1="500.0" y1="112.0" x2="500.0" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="500.0" y="326.0" class="t3" font-size="11" text-anchor="middle">0</text>
+<line x1="546.0" y1="112.0" x2="546.0" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="546.0" y="326.0" class="t3" font-size="11" text-anchor="middle">2</text>
+<line x1="592.0" y1="112.0" x2="592.0" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="592.0" y="326.0" class="t3" font-size="11" text-anchor="middle">4</text>
+<line x1="638.0" y1="112.0" x2="638.0" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="638.0" y="326.0" class="t3" font-size="11" text-anchor="middle">6</text>
+<line x1="684.0" y1="112.0" x2="684.0" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="684.0" y="326.0" class="t3" font-size="11" text-anchor="middle">8</text>
+<line x1="730.0" y1="112.0" x2="730.0" y2="310.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="730.0" y="326.0" class="t3" font-size="11" text-anchor="middle">10</text>
+<line x1="500.0" y1="310.0" x2="730.0" y2="310.0" class="axis" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="615.0" y="344.0" class="t3" font-size="11" text-anchor="middle"></text>
+<line x1="523.0" y1="112.0" x2="523.0" y2="310.0" class="k1" stroke-width="1" stroke-linecap="butt"/>
+<text x="527.0" y="116.0" class="t3" font-size="11" text-anchor="start">1% bar ≈ 1</text>
+<text x="24.0" y="354.0" class="t3" font-size="11" text-anchor="start">Every wrong reuse used the right template with a wrong value (a misread period), except three questions whose writers changed the meaning.</text>
+<text x="24.0" y="372.0" class="t3" font-size="11" text-anchor="start">Pre-registered as HQ-F (study log, section 18); results in section 21.</text>
 </svg>

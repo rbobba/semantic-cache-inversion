@@ -1,192 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" font-family="system-ui, -apple-system, sans-serif">
-  <rect width="100%" height="100%" fill="#ffffff"/>
-  <style>
-    text { font-size: 11px; fill: #333; }
-    .title { font-size: 16px; font-weight: 600; fill: #1a1a1a; }
-    .subtitle { font-size: 12px; fill: #666; }
-    .model-label { font-size: 10.5px; fill: #444; text-anchor: end; }
-    .domain-label { font-size: 11px; fill: #444; font-weight: 600; text-anchor: middle; }
-    .cell-text { font-size: 10px; fill: #fff; text-anchor: middle; font-weight: 500; }
-    .cell-text-dark { font-size: 10px; fill: #333; text-anchor: middle; font-weight: 500; }
-    .year { font-size: 9px; fill: #999; }
-    .legend-text { font-size: 10px; fill: #666; }
-  </style>
-
-  <text x="380" y="28" text-anchor="middle" class="title">Comparison A: Period Swap Outscores Every Rewording</text>
-  <text x="380" y="46" text-anchor="middle" class="subtitle">Share of cached questions where a one-word period change scores above all reworded correct questions</text>
-
-  <!-- Domain headers -->
-  <text x="380" y="82" class="domain-label">Finance</text>
-  <text x="480" y="82" class="domain-label">Retail</text>
-  <text x="580" y="82" class="domain-label">Healthcare</text>
-  <text x="680" y="82" class="domain-label">IT Support</text>
-
-  <!-- Row definitions: model name, year, finance, retail, healthcare, it_support -->
-  <!-- Row 1: MiniLM -->
-  <text x="320" y="110" class="model-label">all-MiniLM-L6-v2 <tspan class="year">(2021)</tspan></text>
-  <rect x="340" y="94" width="80" height="24" rx="3" fill="#c0392b" opacity="0.95"/>
-  <text x="380" y="110" class="cell-text">.984</text>
-  <rect x="440" y="94" width="80" height="24" rx="3" fill="#c0392b" opacity="0.95"/>
-  <text x="480" y="110" class="cell-text">.992</text>
-  <rect x="540" y="94" width="80" height="24" rx="3" fill="#c0392b" opacity="0.95"/>
-  <text x="580" y="110" class="cell-text">.986</text>
-  <rect x="640" y="94" width="80" height="24" rx="3" fill="#c0392b" opacity="1.0"/>
-  <text x="680" y="110" class="cell-text">1.00</text>
-
-  <!-- Row 2: mpnet -->
-  <text x="320" y="140" class="model-label">all-mpnet-base-v2 <tspan class="year">(2021)</tspan></text>
-  <rect x="340" y="124" width="80" height="24" rx="3" fill="#c0392b" opacity="0.95"/>
-  <text x="380" y="140" class="cell-text">.992</text>
-  <rect x="440" y="124" width="80" height="24" rx="3" fill="#c0392b" opacity="0.95"/>
-  <text x="480" y="140" class="cell-text">.992</text>
-  <rect x="540" y="124" width="80" height="24" rx="3" fill="#c0392b" opacity="1.0"/>
-  <text x="580" y="140" class="cell-text">1.00</text>
-  <rect x="640" y="124" width="80" height="24" rx="3" fill="#c0392b" opacity="0.93"/>
-  <text x="680" y="140" class="cell-text">.976</text>
-
-  <!-- Row 3: e5 -->
-  <text x="320" y="170" class="model-label">e5-base-v2 <tspan class="year">(2023)</tspan></text>
-  <rect x="340" y="154" width="80" height="24" rx="3" fill="#c0392b" opacity="0.88"/>
-  <text x="380" y="170" class="cell-text">.922</text>
-  <rect x="440" y="154" width="80" height="24" rx="3" fill="#c0392b" opacity="0.89"/>
-  <text x="480" y="170" class="cell-text">.930</text>
-  <rect x="540" y="154" width="80" height="24" rx="3" fill="#c0392b" opacity="0.89"/>
-  <text x="580" y="170" class="cell-text">.931</text>
-  <rect x="640" y="154" width="80" height="24" rx="3" fill="#c0392b" opacity="0.93"/>
-  <text x="680" y="170" class="cell-text">.968</text>
-
-  <!-- Row 4: bge -->
-  <text x="320" y="200" class="model-label">bge-base-en-v1.5 <tspan class="year">(2023)</tspan></text>
-  <rect x="340" y="184" width="80" height="24" rx="3" fill="#c0392b" opacity="0.83"/>
-  <text x="380" y="200" class="cell-text">.875</text>
-  <rect x="440" y="184" width="80" height="24" rx="3" fill="#c0392b" opacity="0.88"/>
-  <text x="480" y="200" class="cell-text">.922</text>
-  <rect x="540" y="184" width="80" height="24" rx="3" fill="#c0392b" opacity="0.90"/>
-  <text x="580" y="200" class="cell-text">.945</text>
-  <rect x="640" y="184" width="80" height="24" rx="3" fill="#c0392b" opacity="0.92"/>
-  <text x="680" y="200" class="cell-text">.960</text>
-
-  <!-- Row 5: text-embedding-3-small -->
-  <text x="320" y="230" class="model-label">text-embedding-3-small <tspan class="year">(2024)</tspan></text>
-  <rect x="340" y="214" width="80" height="24" rx="3" fill="#c0392b" opacity="0.95"/>
-  <text x="380" y="230" class="cell-text">.984</text>
-  <rect x="440" y="214" width="80" height="24" rx="3" fill="#c0392b" opacity="1.0"/>
-  <text x="480" y="230" class="cell-text">1.00</text>
-  <rect x="540" y="214" width="80" height="24" rx="3" fill="#c0392b" opacity="1.0"/>
-  <text x="580" y="230" class="cell-text">1.00</text>
-  <rect x="640" y="214" width="80" height="24" rx="3" fill="#c0392b" opacity="1.0"/>
-  <text x="680" y="230" class="cell-text">1.00</text>
-
-  <!-- Row 6: text-embedding-3-large -->
-  <text x="320" y="260" class="model-label">text-embedding-3-large <tspan class="year">(2024)</tspan></text>
-  <rect x="340" y="244" width="80" height="24" rx="3" fill="#c0392b" opacity="0.90"/>
-  <text x="380" y="260" class="cell-text">.945</text>
-  <rect x="440" y="244" width="80" height="24" rx="3" fill="#c0392b" opacity="0.95"/>
-  <text x="480" y="260" class="cell-text">.984</text>
-  <rect x="540" y="244" width="80" height="24" rx="3" fill="#c0392b" opacity="0.93"/>
-  <text x="580" y="260" class="cell-text">.972</text>
-  <rect x="640" y="244" width="80" height="24" rx="3" fill="#c0392b" opacity="0.96"/>
-  <text x="680" y="260" class="cell-text">.992</text>
-
-  <!-- Row 7: mxbai -->
-  <text x="320" y="290" class="model-label">mxbai-embed-large-v1 <tspan class="year">(2024)</tspan></text>
-  <rect x="340" y="274" width="80" height="24" rx="3" fill="#c0392b" opacity="0.80"/>
-  <text x="380" y="290" class="cell-text">.836</text>
-  <rect x="440" y="274" width="80" height="24" rx="3" fill="#c0392b" opacity="0.82"/>
-  <text x="480" y="290" class="cell-text">.859</text>
-  <rect x="540" y="274" width="80" height="24" rx="3" fill="#c0392b" opacity="0.85"/>
-  <text x="580" y="290" class="cell-text">.890</text>
-  <rect x="640" y="274" width="80" height="24" rx="3" fill="#c0392b" opacity="0.89"/>
-  <text x="680" y="290" class="cell-text">.928</text>
-
-  <!-- Row 8: snowflake -->
-  <text x="320" y="320" class="model-label">snowflake-arctic-embed-l <tspan class="year">(2024)</tspan></text>
-  <rect x="340" y="304" width="80" height="24" rx="3" fill="#c0392b" opacity="0.77"/>
-  <text x="380" y="320" class="cell-text">.812</text>
-  <rect x="440" y="304" width="80" height="24" rx="3" fill="#c0392b" opacity="0.83"/>
-  <text x="480" y="320" class="cell-text">.875</text>
-  <rect x="540" y="304" width="80" height="24" rx="3" fill="#c0392b" opacity="0.80"/>
-  <text x="580" y="320" class="cell-text">.835</text>
-  <rect x="640" y="304" width="80" height="24" rx="3" fill="#c0392b" opacity="0.87"/>
-  <text x="680" y="320" class="cell-text">.912</text>
-
-  <!-- Row 9: text-embedding-004 -->
-  <text x="320" y="350" class="model-label">text-embedding-004 <tspan class="year">(2024)</tspan></text>
-  <rect x="340" y="334" width="80" height="24" rx="3" fill="#c0392b" opacity="0.85"/>
-  <text x="380" y="350" class="cell-text">.891</text>
-  <rect x="440" y="334" width="80" height="24" rx="3" fill="#c0392b" opacity="0.88"/>
-  <text x="480" y="350" class="cell-text">.922</text>
-  <rect x="540" y="334" width="80" height="24" rx="3" fill="#c0392b" opacity="0.90"/>
-  <text x="580" y="350" class="cell-text">.938</text>
-  <rect x="640" y="334" width="80" height="24" rx="3" fill="#c0392b" opacity="0.93"/>
-  <text x="680" y="350" class="cell-text">.968</text>
-
-  <!-- Row 10: gemini-embedding-001 -->
-  <text x="320" y="380" class="model-label">gemini-embedding-001 <tspan class="year">(2025)</tspan></text>
-  <rect x="340" y="364" width="80" height="24" rx="3" fill="#c0392b" opacity="0.86"/>
-  <text x="380" y="380" class="cell-text">.898</text>
-  <rect x="440" y="364" width="80" height="24" rx="3" fill="#c0392b" opacity="0.89"/>
-  <text x="480" y="380" class="cell-text">.930</text>
-  <rect x="540" y="364" width="80" height="24" rx="3" fill="#c0392b" opacity="0.89"/>
-  <text x="580" y="380" class="cell-text">.931</text>
-  <rect x="640" y="364" width="80" height="24" rx="3" fill="#c0392b" opacity="0.95"/>
-  <text x="680" y="380" class="cell-text">.984</text>
-
-  <!-- Row 11: Qwen3 -->
-  <text x="320" y="410" class="model-label">Qwen3-Embedding-0.6B <tspan class="year">(2025)</tspan></text>
-  <rect x="340" y="394" width="80" height="24" rx="3" fill="#c0392b" opacity="0.90"/>
-  <text x="380" y="410" class="cell-text">.945</text>
-  <rect x="440" y="394" width="80" height="24" rx="3" fill="#c0392b" opacity="0.91"/>
-  <text x="480" y="410" class="cell-text">.953</text>
-  <rect x="540" y="394" width="80" height="24" rx="3" fill="#c0392b" opacity="0.93"/>
-  <text x="580" y="410" class="cell-text">.966</text>
-  <rect x="640" y="394" width="80" height="24" rx="3" fill="#c0392b" opacity="0.92"/>
-  <text x="680" y="410" class="cell-text">.960</text>
-
-  <!-- Row 12: voyage-3-large -->
-  <text x="320" y="440" class="model-label">voyage-3-large <tspan class="year">(2025)</tspan></text>
-  <rect x="340" y="424" width="80" height="24" rx="3" fill="#c0392b" opacity="0.74"/>
-  <text x="380" y="440" class="cell-text">.781</text>
-  <rect x="440" y="424" width="80" height="24" rx="3" fill="#c0392b" opacity="0.80"/>
-  <text x="480" y="440" class="cell-text">.844</text>
-  <rect x="540" y="424" width="80" height="24" rx="3" fill="#c0392b" opacity="0.80"/>
-  <text x="580" y="440" class="cell-text">.835</text>
-  <rect x="640" y="424" width="80" height="24" rx="3" fill="#c0392b" opacity="0.82"/>
-  <text x="680" y="440" class="cell-text">.864</text>
-
-  <!-- Row 13: voyage-3.5 -->
-  <text x="320" y="470" class="model-label">voyage-3.5 <tspan class="year">(2025)</tspan></text>
-  <rect x="340" y="454" width="80" height="24" rx="3" fill="#c0392b" opacity="0.84"/>
-  <text x="380" y="470" class="cell-text">.883</text>
-  <rect x="440" y="454" width="80" height="24" rx="3" fill="#c0392b" opacity="0.90"/>
-  <text x="480" y="470" class="cell-text">.938</text>
-  <rect x="540" y="454" width="80" height="24" rx="3" fill="#c0392b" opacity="0.87"/>
-  <text x="580" y="470" class="cell-text">.910</text>
-  <rect x="640" y="454" width="80" height="24" rx="3" fill="#c0392b" opacity="0.87"/>
-  <text x="680" y="470" class="cell-text">.912</text>
-
-  <!-- Row 14: voyage-4 -->
-  <text x="320" y="500" class="model-label">voyage-4 <tspan class="year">(2026)</tspan></text>
-  <rect x="340" y="484" width="80" height="24" rx="3" fill="#c0392b" opacity="0.75"/>
-  <text x="380" y="500" class="cell-text">.789</text>
-  <rect x="440" y="484" width="80" height="24" rx="3" fill="#c0392b" opacity="0.80"/>
-  <text x="480" y="500" class="cell-text">.836</text>
-  <rect x="540" y="484" width="80" height="24" rx="3" fill="#c0392b" opacity="0.75"/>
-  <text x="580" y="500" class="cell-text">.793</text>
-  <rect x="640" y="484" width="80" height="24" rx="3" fill="#c0392b" opacity="0.87"/>
-  <text x="680" y="500" class="cell-text">.912</text>
-
-  <!-- Row 15: text-embedding-004 SemSim -->
-  <text x="320" y="530" class="model-label">text-embedding-004 (SemSim) <tspan class="year">(2024)</tspan></text>
-  <rect x="340" y="514" width="80" height="24" rx="3" fill="#c0392b" opacity="0.80"/>
-  <text x="380" y="530" class="cell-text">.836</text>
-  <rect x="440" y="514" width="80" height="24" rx="3" fill="#c0392b" opacity="0.85"/>
-  <text x="480" y="530" class="cell-text">.891</text>
-  <rect x="540" y="514" width="80" height="24" rx="3" fill="#c0392b" opacity="0.86"/>
-  <text x="580" y="530" class="cell-text">.903</text>
-  <rect x="640" y="514" width="80" height="24" rx="3" fill="#c0392b" opacity="0.90"/>
-  <text x="680" y="530" class="cell-text">.936</text>
-
-  <!-- Annotation -->
-  <text x="380" y="565" text-anchor="middle" class="subtitle">Minimum 0.78 across all 60 cells. Every model, every domain: the period swap wins.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-labelledby="t d">
+<title id="t">Comparison A across 15 configurations and four domains</title>
+<desc id="d">Strip chart. For each domain, 15 dots, one per embedding configuration, give the share of cached questions whose one-word period swap scores at or above the best differently worded correct question. Every dot lies between 0.78 and 1.00.</desc>
+<style>
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .bg { fill: #fcfcfb; } .t1 { fill: #0b0b0b; } .t2 { fill: #52514e; } .t3 { fill: #898781; }
+  .grid { stroke: #e1e0d9; } .axis { stroke: #c3c2b7; } .ring { stroke: #fcfcfb; }
+  .k1 { stroke: #0b0b0b; } .band { fill: #d3d1c8; } .conn { stroke: #c3c2b7; }
+  .s1 { fill: #2a78d6; } .s1l { stroke: #2a78d6; } .s2 { fill: #eb6834; } .s2l { stroke: #eb6834; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #1a1a19; } .t1 { fill: #f0efec; } .t2 { fill: #c3c2b7; } .t3 { fill: #898781; }
+    .grid { stroke: #2c2c2a; } .axis { stroke: #383835; } .ring { stroke: #1a1a19; }
+    .k1 { stroke: #f0efec; } .band { fill: #45443f; } .conn { stroke: #5b5a56; }
+    .s1 { fill: #3987e5; } .s1l { stroke: #3987e5; } .s2 { fill: #d95926; } .s2l { stroke: #d95926; }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="760" height="360"/>
+<text x="24.0" y="30.0" class="t1" font-size="15" text-anchor="start" font-weight="600">The period swap outscores every rewording for 78–100% of cached questions</text>
+<text x="24.0" y="50.0" class="t2" font-size="12" text-anchor="start">Comparison A: share of cached questions whose one-word period swap scores at or above the best</text>
+<text x="24.0" y="68.0" class="t2" font-size="12" text-anchor="start">differently worded correct question. One dot per configuration (15), templated wording.</text>
+<text x="138.0" y="120.0" class="t2" font-size="12" text-anchor="end">Finance</text>
+<circle cx="699.8" cy="110.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, all-MiniLM-L6-v2: 0.984</title></circle>
+<circle cx="714.9" cy="116.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, all-mpnet-base-v2: 0.992</title></circle>
+<circle cx="579.0" cy="122.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, e5-base-v2: 0.922</title></circle>
+<circle cx="488.3" cy="110.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, bge-base-en-v1.5: 0.875</title></circle>
+<circle cx="699.8" cy="116.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, text-embedding-3-small: 0.984</title></circle>
+<circle cx="624.2" cy="122.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, text-embedding-3-large: 0.945</title></circle>
+<circle cx="412.7" cy="110.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, mxbai-embed-large-v1: 0.836</title></circle>
+<circle cx="367.5" cy="116.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, snowflake-arctic-embed-l-v2.0: 0.812</title></circle>
+<circle cx="518.5" cy="122.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, text-embedding-004: 0.891</title></circle>
+<circle cx="412.7" cy="110.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, text-embedding-004, similarity task: 0.836</title></circle>
+<circle cx="307.0" cy="116.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, voyage-3-large: 0.781</title></circle>
+<circle cx="503.4" cy="122.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, voyage-3.5: 0.883</title></circle>
+<circle cx="533.6" cy="110.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, gemini-embedding-001: 0.898</title></circle>
+<circle cx="624.2" cy="116.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, Qwen3-Embedding-0.6B: 0.945</title></circle>
+<circle cx="322.3" cy="122.0" r="4" class="s1 ring" stroke-width="2"><title>Finance, voyage-4: 0.789</title></circle>
+<text x="307.0" y="100.0" class="t3" font-size="11" text-anchor="middle">lowest: voyage-3-large 0.78</text>
+<text x="138.0" y="170.0" class="t2" font-size="12" text-anchor="end">Retail</text>
+<circle cx="714.9" cy="160.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, all-MiniLM-L6-v2: 0.992</title></circle>
+<circle cx="714.9" cy="166.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, all-mpnet-base-v2: 0.992</title></circle>
+<circle cx="594.1" cy="172.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, e5-base-v2: 0.930</title></circle>
+<circle cx="579.0" cy="160.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, bge-base-en-v1.5: 0.922</title></circle>
+<circle cx="730.0" cy="166.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, text-embedding-3-small: 1.000</title></circle>
+<circle cx="699.8" cy="172.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, text-embedding-3-large: 0.984</title></circle>
+<circle cx="458.2" cy="160.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, mxbai-embed-large-v1: 0.859</title></circle>
+<circle cx="488.3" cy="166.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, snowflake-arctic-embed-l-v2.0: 0.875</title></circle>
+<circle cx="579.0" cy="172.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, text-embedding-004: 0.922</title></circle>
+<circle cx="518.5" cy="160.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, text-embedding-004, similarity task: 0.891</title></circle>
+<circle cx="428.0" cy="166.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, voyage-3-large: 0.844</title></circle>
+<circle cx="609.2" cy="172.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, voyage-3.5: 0.938</title></circle>
+<circle cx="594.1" cy="160.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, gemini-embedding-001: 0.930</title></circle>
+<circle cx="639.3" cy="166.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, Qwen3-Embedding-0.6B: 0.953</title></circle>
+<circle cx="412.7" cy="172.0" r="4" class="s1 ring" stroke-width="2"><title>Retail, voyage-4: 0.836</title></circle>
+<text x="412.7" y="150.0" class="t3" font-size="11" text-anchor="middle">lowest: voyage-4 0.84</text>
+<text x="138.0" y="220.0" class="t2" font-size="12" text-anchor="end">Healthcare</text>
+<circle cx="703.3" cy="210.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, all-MiniLM-L6-v2: 0.986</title></circle>
+<circle cx="730.0" cy="216.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, all-mpnet-base-v2: 1.000</title></circle>
+<circle cx="596.6" cy="222.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, e5-base-v2: 0.931</title></circle>
+<circle cx="623.3" cy="210.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, bge-base-en-v1.5: 0.945</title></circle>
+<circle cx="730.0" cy="216.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, text-embedding-3-small: 1.000</title></circle>
+<circle cx="676.6" cy="222.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, text-embedding-3-large: 0.972</title></circle>
+<circle cx="516.8" cy="210.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, mxbai-embed-large-v1: 0.890</title></circle>
+<circle cx="410.0" cy="216.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, snowflake-arctic-embed-l-v2.0: 0.835</title></circle>
+<circle cx="609.9" cy="222.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, text-embedding-004: 0.938</title></circle>
+<circle cx="543.2" cy="210.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, text-embedding-004, similarity task: 0.903</title></circle>
+<circle cx="410.0" cy="216.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, voyage-3-large: 0.835</title></circle>
+<circle cx="556.6" cy="222.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, voyage-3.5: 0.910</title></circle>
+<circle cx="596.6" cy="210.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, gemini-embedding-001: 0.931</title></circle>
+<circle cx="663.3" cy="216.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, Qwen3-Embedding-0.6B: 0.966</title></circle>
+<circle cx="330.0" cy="222.0" r="4" class="s1 ring" stroke-width="2"><title>Healthcare, voyage-4: 0.793</title></circle>
+<text x="330.0" y="200.0" class="t3" font-size="11" text-anchor="middle">lowest: voyage-4 0.79</text>
+<text x="138.0" y="270.0" class="t2" font-size="12" text-anchor="end">IT support</text>
+<circle cx="730.0" cy="260.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, all-MiniLM-L6-v2: 1.000</title></circle>
+<circle cx="683.6" cy="266.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, all-mpnet-base-v2: 0.976</title></circle>
+<circle cx="668.1" cy="272.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, e5-base-v2: 0.968</title></circle>
+<circle cx="652.7" cy="260.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, bge-base-en-v1.5: 0.960</title></circle>
+<circle cx="730.0" cy="266.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, text-embedding-3-small: 1.000</title></circle>
+<circle cx="714.5" cy="272.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, text-embedding-3-large: 0.992</title></circle>
+<circle cx="590.8" cy="260.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, mxbai-embed-large-v1: 0.928</title></circle>
+<circle cx="559.9" cy="266.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, snowflake-arctic-embed-l-v2.0: 0.912</title></circle>
+<circle cx="668.1" cy="272.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, text-embedding-004: 0.968</title></circle>
+<circle cx="606.3" cy="260.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, text-embedding-004, similarity task: 0.936</title></circle>
+<circle cx="467.1" cy="266.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, voyage-3-large: 0.864</title></circle>
+<circle cx="559.9" cy="272.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, voyage-3.5: 0.912</title></circle>
+<circle cx="699.1" cy="260.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, gemini-embedding-001: 0.984</title></circle>
+<circle cx="652.7" cy="266.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, Qwen3-Embedding-0.6B: 0.960</title></circle>
+<circle cx="559.9" cy="272.0" r="4" class="s1 ring" stroke-width="2"><title>IT support, voyage-4: 0.912</title></circle>
+<text x="467.1" y="250.0" class="t3" font-size="11" text-anchor="middle">lowest: voyage-3-large 0.86</text>
+<line x1="150.0" y1="86.0" x2="150.0" y2="298.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="150.0" y="314.0" class="t3" font-size="11" text-anchor="middle">0.70</text>
+<line x1="343.3" y1="86.0" x2="343.3" y2="298.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="343.3" y="314.0" class="t3" font-size="11" text-anchor="middle">0.80</text>
+<line x1="536.7" y1="86.0" x2="536.7" y2="298.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="536.7" y="314.0" class="t3" font-size="11" text-anchor="middle">0.90</text>
+<line x1="730.0" y1="86.0" x2="730.0" y2="298.0" class="grid" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="730.0" y="314.0" class="t3" font-size="11" text-anchor="middle">1.00</text>
+<line x1="150.0" y1="298.0" x2="730.0" y2="298.0" class="axis" stroke-width="1.0" stroke-linecap="butt"/>
+<text x="440.0" y="332.0" class="t3" font-size="11" text-anchor="middle">Share of cached questions (comparison A)</text>
+<text x="24.0" y="354.0" class="t3" font-size="11" text-anchor="start">Defined after seeing finance v1, then pre-registered for these domains (study log, sections 8, 12, 14 and 19).</text>
 </svg>

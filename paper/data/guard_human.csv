@@ -1,0 +1,9 @@
+domain,vendor,correct_min,correct_max,exact_min,exact_max,wrong_min,wrong_max,wrong_template_min,wrong_template_max
+finance,flash-lite,0.9250,0.9250,0.1667,0.2500,8,8,0,0
+finance,gpt-6-luna,0.8083,0.8333,0.0917,0.2500,1,1,0,0
+retail,flash-lite,0.9750,0.9750,0.0833,0.2333,0,1,0,1
+retail,gpt-6-luna,0.8417,0.8500,0.0750,0.2167,0,2,0,1
+healthcare,flash-lite,0.8833,0.8917,0.2167,0.3333,7,8,1,1
+healthcare,gpt-6-luna,0.8000,0.8083,0.1000,0.2250,3,5,1,1
+it_support,flash-lite,0.8500,0.8583,0.0083,0.1000,4,4,0,0
+it_support,gpt-6-luna,0.8083,0.8250,0.0083,0.0667,0,1,0,0
