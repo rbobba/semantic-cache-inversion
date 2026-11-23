@@ -9,540 +9,768 @@
 \usepackage{pgfplots}
 \usepackage{xcolor}
 \usepackage{caption}
-\usepackage{subcaption}
 \usepackage{enumitem}
 \usepackage{microtype}
+\usepackage{array}
 
 \pgfplotsset{compat=1.18}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,patterns}
+\usetikzlibrary{arrows.meta,positioning,calc}
 
-\definecolor{cRed}{HTML}{c0392b}
-\definecolor{cGreen}{HTML}{27ae60}
-\definecolor{cBlue}{HTML}{2980b9}
-\definecolor{cOrange}{HTML}{e67e22}
-\definecolor{cGray}{HTML}{7f8c8d}
+% A validated categorical palette (blue, orange: checked for colour-vision
+% deficiency), ink colours for text, and hairline rules.
+\definecolor{s1}{HTML}{2A78D6}
+\definecolor{s2}{HTML}{EB6834}
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{muted}{HTML}{898781}
+\definecolor{gridc}{HTML}{E1E0D9}
+\definecolor{axisc}{HTML}{C3C2B7}
 
-\hypersetup{
-  colorlinks=true,
-  linkcolor=cBlue,
-  citecolor=cBlue,
-  urlcolor=cBlue,
+\hypersetup{colorlinks=true, linkcolor=s1, citecolor=s1, urlcolor=s1}
+
+% Every result is written \cl{key}{text}. `python verify_claims.py --paper`
+% recomputes each key from the released files and checks the text.
+\newcommand{\cl}[2]{#2}
+% Numbers taken from other papers, checked against their sources by hand.
+\newcommand{\ext}[1]{#1}
+
+\pgfplotsset{
+  cvplot/.style={width=\linewidth, axis lines*=left, y axis line style={draw=none},
+    x axis line style={draw=axisc}, tick style={draw=none}, xmajorgrids,
+    major grid style={draw=gridc, line width=0.4pt},
+    yticklabel style={font=\scriptsize, text=ink2}, xticklabel style={font=\scriptsize, text=muted},
+    xlabel style={font=\small, text=ink2},
+    legend style={font=\scriptsize, draw=none, fill=none, text=ink2}, legend cell align=left,
+    clip=false, /pgf/number format/.cd, fixed, fixed zerofill, precision=2},
+  dot1/.style={only marks, mark=*, mark size=2.2pt, color=s1, mark options={draw=white, line width=0.5pt}},
+  dot2/.style={only marks, mark=*, mark size=2.2pt, color=s2, mark options={draw=white, line width=0.5pt}},
+  possible/.style={only marks, mark=|, mark size=4pt, color=ink, mark options={line width=1.2pt}},
+}
+\tikzset{
+  conn/.style={draw=axisc, line width=1pt},
+  seg1/.style={draw=s1, line width=1pt},
+  seg2/.style={draw=s2, line width=1pt},
+  refline/.style={draw=ink, line width=0.4pt},
+  reflabel/.style={font=\scriptsize, text=muted, inner sep=2pt},
 }
 
-\title{No Threshold Is Safe: Oracle Bounds on\\
-Similarity-Based Caching for Text-to-SQL}
+\title{Similarity Cannot Tell a Rewording from a Period Change:\\
+A Pre-Registered Study of Semantic Caching for Text-to-SQL}
 
 \author{Ramakrishna Bobba\\
 \texttt{https://github.com/rbobba/semantic-cache-inversion}}
 
-\date{}
+\date{Version 2}
 
 \begin{document}
 \maketitle
 
 % ============================================================
 \begin{abstract}
-Semantic caching for text-to-SQL reuses a stored query when a new question
-is similar enough in embedding space. We show that this approach has a hard
-ceiling: even an \emph{oracle} per-entry threshold---one that picks the
-best possible threshold for every cached entry individually---recovers at
-most 6--17\% of reusable queries at zero false reuse, across 15 embedding
-models from nine publishers (2021--2026). The information needed to
-separate safe reuse from unsafe reuse is not in the similarity score.
-
-A structured guard that matches on an extracted signature---operation,
-measure, grouping and exclusion---achieves 77--100\% correct reuse on 480
-human-written questions across four analytics domains, with two extractor
-vendors. This guard design is prior art \cite{rathore2026cogni,
-bindschaedler2026semantic}; our contribution is testing it on held-out
-human wording with pre-registered decision rules.
-
-We also document an extraction hazard not previously reported: excluded
-values (``everything except travel'') are silently dropped 4--40\% of the
-time by a small extraction model (4\% in healthcare, 35--40\% in the other
-three domains), while the same value is extracted
-correctly when included. The residual risk is date semantics: rolling
-periods and explicit date ranges defeat every design tested.
-
-Dataset, code and all model outputs:
-\url{https://github.com/rbobba/semantic-cache-inversion}
+Semantic caches for text-to-SQL reuse a stored query when a new question is
+close enough to a cached one in embedding space. Under pre-registered
+decision rules, we test when that is safe, with \cl{n-models}{14} embedding
+models (\cl{n-configs}{15} configurations) from \cl{n-publishers}{9}
+publishers, four analytics domains, two extractor vendors and
+\cl{questions-total}{480} questions written by three people who never saw
+our templates. On people's wording, similarity could not tell a rewording
+from a period change: the pooled AUC was \cl{hqp-registered}{0.52--0.58} in
+the four registered embedders and \cl{hqp-secondary}{0.52--0.60} in the
+other eleven configurations. A single global threshold reused at most
+\cl{global-max}{7.5}\% of queries without a false reuse, in every
+configuration and domain, where \cl{possible-range}{50--61}\% could be
+reused. A per-entry threshold chosen with perfect knowledge reached
+\cl{oracle-templated}{6--20}\% of queries on templated wording and
+\cl{oracle-heldout}{11--39}\% on held-out wording. An extracted full
+signature (operation, measure, grouping and exclusion, over a closed
+per-domain vocabulary), a design already proposed in prior work, reused
+\cl{fullsig-correct-all-pct}{80--97}\% of people's questions correctly (an
+exact-key cache: \cl{exact-key-all-pct}{1--33}\%) and never reused the wrong
+template on the \cl{meaning-y}{468} questions that kept their meaning. It
+met our pre-registered safety rule in only \cl{hqf-holds-flash-lite}{1} or
+\cl{hqf-holds-gpt-6-luna}{2} of four domains, by extractor: apart
+from \cl{wrong-nonperiod-n}{3} questions whose writers changed the meaning,
+every wrong reuse came from a misread period, chiefly ``the past year'' and
+explicit date ranges. We also report a prompt-dependent extraction hazard: on
+synthetic questions, a small extractor dropped excluded values (``everything
+except travel'') in \cl{g3-three-domains-pct}{35--40}\% of cases in three of
+four domains under one prompt, and in no more than
+\cl{sig-flash-lite-ex-max}{4} of \cl{sig-flash-lite-exn-range}{105--116}
+such questions per domain when the same call also asked for the operator
+signature. Data, model outputs and code are public.
 \end{abstract}
 
 % ============================================================
 \section{Introduction}
 
-Semantic caching reduces latency and cost in text-to-SQL systems by reusing
-a stored SQL query when a new natural-language question is close enough in
-embedding space \cite{bang2023gptcache, singh2026semantic}. The key
-decision is the similarity threshold: too low and the cache misses; too
-high and it serves wrong SQL silently.
+A semantic cache for text-to-SQL stores past questions with their SQL. When a
+new question arrives, it embeds the question, finds the nearest stored one,
+and returns the stored SQL if the similarity clears a threshold, skipping the
+model call. GPTCache \cite{bang2023gptcache} established this design for LLM
+applications in general; template caches that refill stored SQL with new
+values are in industry use \cite{brukau2026aws}; and production analytics
+systems built on the same idea report high hit rates
+\cite{singh2026semantic}.
 
-The practitioner's assumption is that better threshold tuning, or a learned
-per-entry threshold \cite{schroeder2026vcache, wang2025category}, will make
-the cache safe. Several recent systems already go further: COGNI gates
-reuse on entity overlap, intent and polarity checks
-\cite{rathore2026cogni}; Bindschaedler matches on exact OLAP intent
-signatures \cite{bindschaedler2026semantic}; AWS validates extracted
-parameter formats against template placeholders \cite{brukau2026aws}. But
-the failure mode these systems address has been asserted, not measured:
-COGNI states that period-differing queries ``often exceed 0.95 cosine
-similarity'' without running an embedding baseline
-\cite{rathore2026cogni}, and Bindschaedler argues that similarity caches
-``cannot distinguish'' total from average revenue without quantifying it
-\cite{bindschaedler2026semantic}.
+The design rests on one assumption: that a question close in embedding space
+asks the same thing. In analytics questions, the words that change the answer
+are short spans inside otherwise identical wording: ``this year'' and ``last
+year'', a sum and a count, ``everything except travel''. Recent systems
+already distrust similarity. COGNI treats it as ``a necessary but
+insufficient pre-filter'' and gates reuse on further checks
+\cite{rathore2026cogni}; Bindschaedler reuses only on exact intent signatures
+extracted by an LLM \cite{bindschaedler2026semantic}. But in these caching
+systems the failure is asserted or argued rather than measured: COGNI states
+that period-differing queries ``often exceed \ext{0.95} cosine similarity''
+without a measurement \cite{rathore2026cogni}, and Bindschaedler argues that
+embedding caches ``cannot distinguish'' a total from an average
+\cite{bindschaedler2026semantic}. Their own evaluations use question sets the
+authors constructed.
 
-This paper contributes three results:
+This paper measures the failure and tests the gated design on questions
+written by other people, under decision rules fixed before each run. It
+contributes:
 
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-\item \textbf{An oracle bound.} We compute the ceiling for \emph{any}
-      threshold-based similarity method: even with a perfect per-entry
-      threshold, correct reuse at zero false reuse is at most 6--17\%
-      (Section~\ref{sec:oracle}). This closes the threshold-tuning
-      direction, including learned methods such as vCache
-      \cite{schroeder2026vcache}.
-
-\item \textbf{An extraction hazard.} Excluded values are dropped by the
-      extractor 4--40\% of the time, while the same value is extracted
-      correctly when included (Section~\ref{sec:exclusion}). This
-      asymmetry has not appeared in prior error taxonomies.
-
-\item \textbf{Guard tested on held-out human wording.} We evaluate the
-      structured-guard design of \citet{rathore2026cogni} and
-      \citet{bindschaedler2026semantic} on 480 questions written by people
-      who never saw the templates, with two extractor vendors and
-      pre-registered decision rules (Section~\ref{sec:guard}).
+\item \textbf{A measurement on people's wording.} Similarity barely separates
+      a person's rewording from their period change: AUC
+      \cl{hqp-all}{0.52--0.60} across \cl{n-configs}{15} configurations
+      (Section~\ref{sec:similarity}).
+\item \textbf{What thresholds can and cannot do.} A global threshold reuses
+      almost nothing safely anywhere. A per-entry threshold chosen with
+      perfect knowledge, the ceiling for methods such as vCache
+      \cite{schroeder2026vcache} at zero error, reuses more on varied wording
+      but stays far below what could be reused (Section~\ref{sec:thresholds}).
+\item \textbf{A test of the full-signature guard on unseen wording.} It
+      removes wrong-template reuse on people's questions; misread periods
+      remain (Sections~\ref{sec:guard} and~\ref{sec:periods}).
+\item \textbf{An extraction hazard and its mitigation.} A small extractor
+      silently drops excluded values under one prompt; asking for the
+      exclusion explicitly almost removes the drop
+      (Section~\ref{sec:exclusion}).
+\item \textbf{A public dataset} of \cl{questions-total}{480} human-written
+      analytics questions with their specifications, and every model output.
 \end{enumerate}
 
 \noindent
-We do not propose a new caching method. The guard design is prior art. Our
-contribution is the measurement and the honest reporting of where it
-breaks.
+We do not propose a new caching method: the guard design is prior art
+\cite{rathore2026cogni, bindschaedler2026semantic}. Our contribution is the
+measurement, and an account of where the design still fails.
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[
-  node distance=0.4cm,
-  box/.style={draw, rounded corners=3pt, minimum height=0.7cm,
-              minimum width=1.8cm, font=\small, align=center},
-  arr/.style={-{Stealth[length=5pt]}, thick},
-  lbl/.style={font=\scriptsize, text=cGray},
-]
-  \node[box] (q) {User\\question};
-  \node[box, right=of q] (emb) {Embed};
-  \node[box, right=of emb] (short) {Shortlist\\(similarity)};
-  \node[box, right=of short, fill=cGreen!10] (ext) {Extract\\signature};
-  \node[box, right=of ext, fill=cGreen!10] (match) {Signature\\match?};
-  \node[box, above right=0.3cm and 0.6cm of match, fill=cBlue!10] (reuse) {Reuse\\cached SQL};
-  \node[box, below right=0.3cm and 0.6cm of match] (gen) {Generate\\new SQL};
-
-  \draw[arr] (q) -- (emb);
-  \draw[arr] (emb) -- (short);
-  \draw[arr] (short) -- (ext);
-  \draw[arr] (ext) -- (match);
-  \draw[arr] (match) -- node[lbl, above, sloped] {yes} (reuse);
-  \draw[arr] (match) -- node[lbl, below, sloped] {no} (gen);
-
-  \node[lbl, below=0.15cm of short] {threshold gate};
-  \draw[decorate, decoration={brace, mirror, amplitude=4pt}]
-    ($(ext.south west)-(0,0.35)$) -- ($(match.south east)-(0,0.35)$)
-    node[lbl, midway, below=4pt] {structured guard (prior art)};
-\end{tikzpicture}
-\caption{A semantic cache pipeline with a structured guard. The
-similarity shortlist is a necessary but insufficient pre-filter; the guard
-checks that the extracted parameters match the cached entry's signature.
-This design is described by \citet{rathore2026cogni} and
-\citet{bindschaedler2026semantic}; we measure its performance on held-out
-human wording.}
-\label{fig:architecture}
+\input{data/fig_inversion.tex}
+\caption{One cached question, ``What were my overall expenses last year?'',
+in all \cl{n-configs}{15} embedding configurations. The one-word period swap
+``\ldots{} this year?'' (orange), which needs different SQL, scores above the
+best-scoring correct rewording (blue) in every configuration
+(\cl{example-configs-inverted}{15} of \cl{n-configs}{15}); for
+all-mpnet-base-v2, \cl{example-mpnet-swap}{0.984} against
+\cl{example-mpnet-correct}{0.875} for ``What was my total spending last
+year?''. Any threshold that accepts the rewording accepts the swap first. One
+example from the templated finance data, not an average.}
+\label{fig:inversion}
 \end{figure}
 
 % ============================================================
-\section{Setup}
+\section{Study design}
 \label{sec:setup}
 
-\paragraph{Task.} A text-to-SQL semantic cache stores
-(question, SQL) pairs. When a new question arrives, the cache embeds it,
-finds the most similar stored question, and---if similarity exceeds a
-threshold---returns the stored SQL without calling the language model. A
-\emph{correct} reuse returns the same SQL intent the new question needs; a
-\emph{false} reuse returns SQL for a different intent.
+\paragraph{Correctness.} A cached entry is a question with its intent (what is
+computed) and normalised parameters (periods as absolute date ranges against
+a fixed reference date). A reuse is \emph{correct} when the cached entry has
+the new question's intent and parameter values; for a design that reuses a
+SQL template and refills its values, the refilled values must also be right.
+Any other reuse is \emph{false}. Correctness is judged by these labels: the
+study generates no SQL and executes none.
 
-\paragraph{Models.} We test 15 embedding models from nine publishers:
-sentence-transformers (MiniLM, mpnet), BAAI (bge), intfloat (e5),
-Mixedbread (mxbai), Snowflake (arctic), Qwen (Qwen3-0.6B), Google
-(text-embedding-004, gemini-embedding-001), OpenAI (text-embedding-3-small,
-3-large), and Voyage (voyage-3-large, 3.5, 4). Release years span
-2021--2026.
-
-\paragraph{Domains.} Four analytics domains: personal finance, retail,
-healthcare operations and IT support. Each domain has 125--145 cached questions
-generated from domain-specific templates with controlled parameter
-variations (period, entity, measure and exclusion).
-
-\paragraph{Human questions.} 480 questions written by three volunteers who
-never saw the templates, across all four domains (120 per domain). Each
-question targets a specific cached template but uses the writer's own
-wording.
-
-\paragraph{Extractors.} Two LLM-based extractors: Google Gemini
-(gemini-3.1-flash-lite) and OpenAI (gpt-6-luna), each run three times for
-stability.
-
-\paragraph{Pre-registration.} Every hypothesis, decision rule and
-prediction was committed before its run. Three stages recorded SHA-256
-hashes of their pre-registration text. Predictions that turned out wrong
-are kept in place, not edited. The full record is in the repository's
-\texttt{STUDY\_LOG.md}.
-
-% ============================================================
-\section{The Oracle Bound}
-\label{sec:oracle}
-
-The central question for threshold-based caching is: if we could pick the
-\emph{best possible} threshold for every cached entry independently---with
-full knowledge of every query that will arrive---how much correct reuse
-could we recover at zero false reuse?
-
-\paragraph{Definition.} For each cached entry, find the highest
-threshold that still produces zero false reuse---the best any system
-could do with perfect foresight. Set every entry to its own best
-threshold. This is the oracle per-entry method.
-Formally, for entry~$c_i$, define
-$\tau^*_i = \max\{\tau : \text{no false reuse of } c_i \text{ at threshold } \tau\}$.
-Any method that learns a per-entry threshold \cite{schroeder2026vcache}
-is bounded above by this oracle, because the oracle has perfect knowledge
-of the query distribution.
-
-\paragraph{Results.} Table~\ref{tab:oracle} shows the oracle bound across
-15 models on the finance dataset (128 cached entries, 53.2\% of incoming
-queries have a reusable match).
+\paragraph{Datasets.} Table~\ref{tab:datasets} lists the four datasets and
+what each is used for. The synthetic questions come from templates written
+by one author, which makes their wording easier than real traffic: on v1, a
+query often shares a cached question's wording exactly. The v2 construction
+splits each intent's templates into a cache half and a query half, so
+held-out queries never use a cached wording. The human-written questions are
+the only data neither the author nor the analysis had seen before the
+hypotheses were frozen.
 
 \begin{table}[t]
 \centering
-\caption{Correct reuse at zero false reuse (\%). The oracle per-entry
-threshold is the ceiling for any threshold-based similarity method. The
-template cache with oracle parameters shows what extracted structure
-recovers. Four representative models are shown; the full table (15 models)
-is in the appendix.}
-\label{tab:oracle}
+\caption{Datasets. Cached: questions in the cache. Held-out: queries worded
+with templates no cached question uses.}
+\label{tab:datasets}
 \small
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
 \toprule
-Model (year) & Global & Oracle & Template & Possible \\
-             & thresh. & per-entry & (oracle params) & \\
+Dataset & Size & Used for \\
 \midrule
-MiniLM-L6-v2 (2021)     &  0.8 &  7.1 & 97.3 & 53.2 \\
-bge-base-en-v1.5 (2023)    &  0.5 &  8.1 & 97.3 & 53.2 \\
-text-emb-3-large (2024)  &  1.2 &  9.8 & 97.3 & 53.2 \\
-gemini-emb-001 (2025)    &  0.2 & 10.2 & 100.0 & 53.2 \\
-voyage-4 (2026)          &  6.3 & 16.8 & 97.3 & 53.2 \\
-\midrule
-\textit{Range (all 15)}  & \textit{0.2--6.3} & \textit{6.4--16.8}
-                          & \textit{96.2--100.0} & \textit{53.2} \\
+Finance v1 (templated) & \cl{v1-questions}{1,358} questions, \cl{v1-cached}{128} cached, \cl{v1-pairs}{1,496} labelled pairs & The first measurements; the threshold and oracle bounds (Sections~\ref{sec:similarity}, \ref{sec:thresholds}) \\
+Four domains (v2 construction) & finance, retail, healthcare, IT support; \cl{md-questions}{1,202--1,399} questions and \cl{md-cached}{125--145} cached per domain; \cl{md-heldout}{414--527} held-out queries & Generalisation; templated and held-out wording; extraction and guard tests (Sections~\ref{sec:similarity}--\ref{sec:exclusion}) \\
+Human-written & \cl{questions-total}{480} questions, \cl{human-per-domain}{120} per domain, by three writers & The decisive test (Sections~\ref{sec:similarity}, \ref{sec:guard}, \ref{sec:periods}) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\paragraph{The human-written questions.} Three volunteers who are not the
+author (an analytics director, a software engineer and an architect) each
+answered the same \cl{specs-per-writer}{160}-row sheet. Each row gave a goal,
+its values and a period with its exact dates; the writers were asked to use
+their own words, to work alone and not to use an AI assistant. Half of each
+domain's rows ask the same thing as a cached question; half ask it over a
+neighbouring period. Before any extraction was run, each question was checked
+against its specification: \cl{meaning-y}{468} keep its meaning and
+\cl{meaning-n}{12} do not (writer A \cl{meaning-n-writer-a}{9}, writer B
+\cl{meaning-n-writer-b}{0}, writer C \cl{meaning-n-writer-c}{3}). This check
+was labelled with the AI assistant and reviewed by the author. Hypotheses are
+decided on all \cl{questions-total}{480} questions.
+
+\paragraph{Embedding models.} \cl{n-models}{14} models in
+\cl{n-configs}{15} configurations from \cl{n-publishers}{9} publishers,
+released 2021--2026: all-MiniLM-L6-v2, all-mpnet-base-v2, e5-base-v2,
+bge-base-en-v1.5, text-embedding-3-small and -large, mxbai-embed-large-v1,
+snowflake-arctic-embed-l-v2.0, text-embedding-004 (with and without its
+similarity task type), voyage-3-large, voyage-3.5, gemini-embedding-001,
+Qwen3-Embedding-0.6B and voyage-4. They are a convenience sample chosen to
+cover vendors, sizes and years, not all models. Four open models
+(all-MiniLM-L6-v2, all-mpnet-base-v2, bge-base-en-v1.5 and e5-base-v2) decide
+every hypothesis; the rest are reported beside them.
+
+\paragraph{Extractors.} Two low-cost models of the kind a cache would call on
+every lookup, each run three times: gemini-3.1-flash-lite, the query-path
+model of the application the study came from, and gpt-6-luna, chosen by a
+written rule as the lowest-priced model OpenAI listed as a current flagship.
+Their settings are not identical: Gemini runs at temperature 0, as in that
+application; OpenAI's model runs at its defaults. The model labels a period (``last 12 months'', ``calendar quarter
+3 of 2026''); code computes the dates.
+
+\paragraph{Designs compared.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Global threshold}: reuse the nearest cached question when
+      similarity clears one threshold (the GPTCache design).
+\item \emph{Per-entry oracle}: a separate threshold for each cached entry,
+      chosen with the labels to sit just above the highest-scoring wrong
+      query routed to it. It is the ceiling for any per-entry threshold method
+      at zero false reuse, not a deployable design.
+\item \emph{Exact-key cache}: reuse only when the extracted values and masked
+      question match a cached entry exactly.
+\item \emph{Template cache}: shortlist by similarity of the masked question,
+      refill the cached template with the new values.
+\item \emph{Full-signature guard}: the template cache, gated on an extracted
+      signature (Section~\ref{sec:guard}).
+\end{itemize}
+
+\paragraph{Metrics and decision rules.} Correct reuse at zero false reuse is
+the share of \emph{all} queries reused correctly at the best threshold that
+produces no false reuse; ``could be reused'' is the share of queries that
+have a correct cached entry at all. A design is called safe at a 1\% bar (at
+most 1\% of its reuses false), a bar fixed before the runs. AUC gives the chance that a
+same-meaning question is closer to its cached question than a
+period-changed question is to its own. Intervals are 95\% cluster
+bootstraps that resample each cached question with its queries.
+
+\paragraph{Pre-registration and what is exploratory.} Every confirmatory
+hypothesis and its decision rule was written down and committed before its
+run; three stages also recorded SHA-256 hashes of their text, and wrong
+predictions are kept in the record. Comparison~A
+(Section~\ref{sec:similarity}) was defined after seeing finance v1, then
+pre-registered and confirmed on v2 and in three new domains. The oracle bound
+on held-out wording (Section~\ref{sec:thresholds}) and a fix for questions
+that name a month without its year (Section~\ref{sec:periods}) are
+exploratory. The full record, including nine mistakes found and corrected
+along the way, is the repository's \texttt{STUDY\_LOG.md}.
+
+% ============================================================
+\section{Similarity cannot tell a rewording from a period change}
+\label{sec:similarity}
+
+\paragraph{On synthetic wording.} Comparison~A asks, for each cached question,
+whether its one-word period swap scores at or above the best differently
+worded question with the same meaning. On finance v1 it does for
+\cl{compA-v1-range}{0.82--0.98} of cached questions, in all
+\cl{n-configs}{15} configurations. Across the four domains it does for
+\cl{compA-md-range}{0.78--1.00} (lowest 95\% lower bound
+\cl{compA-md-lowest-lo}{0.70}; Appendix~\ref{app:comp-a}).
+Figure~\ref{fig:inversion} shows one such question in every configuration.
+The swaps that invert are between relative calendar periods (``this'' and
+``last'').
+
+\paragraph{On people's wording.} The decisive test uses the human-written
+questions, which reword far more freely than templates. The pre-registered
+hypothesis (HQ-P) held: in the four registered embedders the pooled AUC was
+\cl{hqp-registered}{0.52--0.58}, every 95\% upper bound
+\cl{hqp-registered-upper}{0.60--0.66}, far below the pre-registered bar of
+0.80 (Figure~\ref{fig:auc}). The eleven other configurations agree
+(\cl{hqp-secondary}{0.52--0.60}; upper bounds
+\cl{hqp-secondary-upper}{0.60--0.68}). In IT support,
+\cl{hqp-it-below-half}{12} of the \cl{n-configs}{15} configurations score
+below 0.5: there the period change is usually the closer of the two. When a
+person rewords a question, it ends up no closer to the cached question than
+another person's question for a different period.
+
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}
-\begin{axis}[
-  ybar,
-  bar width=14pt,
-  width=\columnwidth,
-  height=5.5cm,
-  ymin=0, ymax=105,
-  ylabel={Correct reuse at zero false reuse (\%)},
-  ylabel style={font=\small},
-  symbolic x coords={Global,Oracle per-entry,Template match},
-  xtick=data,
-  xticklabel style={font=\small, align=center},
-  ytick={0,20,40,60,80,100},
-  yticklabel style={font=\small},
-  point meta=explicit,
-  nodes near coords={\pgfmathprintnumber\pgfplotspointmeta},
-  nodes near coords style={font=\scriptsize,
-    /pgf/number format/.cd, assume math mode, fixed, precision=1},
-  every node near coord/.append style={anchor=south},
-  legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize},
-  clip=false,
-  enlarge x limits=0.25,
-]
+\input{data/fig_auc.tex}
+\caption{People's wording: the AUC for a same-meaning question being closer
+to its cached question than a period-changed question is to its own, with
+95\% bootstrap intervals, on \cl{questions-total}{480} questions. Every
+configuration sits near the coin-toss line and far below the pre-registered
+bar.}
+\label{fig:auc}
+\end{figure}
 
-\addplot[fill=cRed!70, draw=cRed]
-  coordinates {(Global,0.9) [0.9] (Oracle per-entry,10.2) [10.2] (Template match,0) []};
+% ============================================================
+\section{What thresholds can and cannot do}
+\label{sec:thresholds}
 
-\addplot[fill=cGreen!70, draw=cGreen]
-  coordinates {(Global,0) [] (Oracle per-entry,0) [] (Template match,97.3) [97.3]};
+\paragraph{A global threshold reuses almost nothing safely.} At zero false
+reuse, a single threshold reused \cl{v1-global-range}{0.2--6.3}\% of queries
+on finance v1 and at most \cl{global-max}{7.5}\% anywhere, on templated or
+held-out wording, in every configuration, where
+\cl{possible-range}{50--61}\% of queries could be reused
+(Figure~\ref{fig:oracle}). Allowing errors barely helps: on finance v1 a 1\%
+false-reuse budget changes nothing in any configuration, and a 5\% budget
+adds at most \cl{v1-global5-gain-max}{0.8} percentage points (to at most
+\cl{v1-global5-max}{7.1}\%); at a 5\% budget no configuration exceeds
+\cl{global5-max}{10.2}\% on any dataset.
 
-\draw[dashed, thick, cGray] (axis cs:Global,53.2) -- (axis cs:Template match,53.2)
-  node[anchor=south east, font=\scriptsize, text=cGray] {reusable (53.2\%)};
+\paragraph{A per-entry threshold reuses more, and how much depends on
+wording.} The per-entry oracle reused \cl{v1-oracle-range}{6.4--16.8}\% of
+queries on finance v1 (\cl{v1-oracle-of-possible}{12--32}\% of those that
+could be reused) and \cl{oracle-templated}{6--20}\% across all templated
+data. On held-out wording, where no query shares a cached wording and a
+period swap is therefore not a near-copy, the same oracle reached
+\cl{oracle-heldout}{11--39}\% of queries (\cl{oracle-heldout-of-possible}{18--73}\%
+of those that could be reused), highest for voyage-3-large
+(\cl{oracle-heldout-voyage3l}{33.6--38.8}\% across the four domains). So the bound is
+tight when a user repeats a cached question with only the period changed,
+and looser across differently worded questions.
 
-\legend{Similarity threshold (median of 15 models),
-        Extracted structure (oracle params)}
-\end{axis}
-\end{tikzpicture}
-\caption{The oracle bound. Even a perfect per-entry threshold recovers
-only $\sim$10\% of reusable queries (median across 15 models). Template
-matching with extracted parameters recovers 97\%. The dashed line shows
-the fraction of queries that \emph{should} be reusable. The gap between
-the oracle bar and the dashed line cannot be closed by any
-threshold-based method.}
+\paragraph{What this does and does not rule out.} The oracle is an upper
+bound for any per-entry threshold method at zero false reuse. It does not
+cover such methods at a non-zero error rate, which is how vCache operates
+\cite{schroeder2026vcache}, and we did not test them. It also does not
+cover methods that look at more than a similarity score, such as an LLM
+judge \cite{singh2026krites} or the structured guards of
+Section~\ref{sec:guard}.
+
+\begin{figure}[t]
+\centering
+\input{data/fig_oracle.tex}
+\caption{Correct reuse at zero false reuse, as a share of all queries; each
+range spans the \cl{n-configs}{15} configurations. Blue: one global
+threshold. Orange: the per-entry oracle, chosen with perfect knowledge.
+Black: the share of queries with a correct cached match. Held-out: no query
+uses a cached question's wording. Per-configuration values for finance v1
+are in Appendix~\ref{app:oracle}.}
 \label{fig:oracle}
 \end{figure}
 
-\paragraph{Why the bound is so low.} The bound is low because the
-similarity ordering is \emph{inverted}: a one-word period swap (``this
-year'' $\to$ ``last year'') scores higher than any rewording of the same
-question. In the finance domain, the period swap outscores the best
-rewording for 78--100\% of cached entries, in all 15 models (comparison~A
-in the study log). There is no threshold to find because the wrong query
-is not between the right queries---it is above them.
+% ============================================================
+\section{Masking the parameters is not enough}
+\label{sec:masking}
 
-\paragraph{Implications.} This bound applies to any method that makes a
-reuse decision based solely on a scalar similarity score per entry. It
-covers global thresholds, per-entry thresholds
-\cite{schroeder2026vcache}, category-aware thresholds
-\cite{wang2025category}, and LLM-as-judge methods that score similarity
-\cite{singh2026krites}. The bound does \emph{not} apply to methods that
-examine the embedding vector's internal structure or that use additional
-extracted features---those are the structured guards of
-Section~\ref{sec:guard}.
+The obvious repair is to take the values out of the embedded text: extract
+them, embed the masked question, and match the values separately. On v1 this
+looks almost perfect, but only because v1's queries share their cached
+question's wording. On held-out wording, given the exact parameters, the
+template cache reused \cl{heldout-template-gold}{0--29}\% of queries at zero
+false reuse, and a cache keyed on the exact values
+\cl{heldout-splitfull-gold}{0--4}\% (four registered embedders). The false
+matches that set the threshold are operator near-misses that keep every
+value: ``sum of my purchases at a merchant'' against ``number of purchases''
+at it, ``spend on a category'' against ``spend on everything except'' it,
+and refunds against spending. Embeddings judge the topic well and the
+operator badly. Separating the operator from similarity is what the guards
+of the next section do.
 
 % ============================================================
-\section{The Exclusion-Drop Asymmetry}
-\label{sec:exclusion}
-
-During the extraction experiments, we observed an asymmetry not documented
-in prior error taxonomies \cite{rathore2026cogni, bindschaedler2026semantic,
-jivani2026tecod}: excluded values are dropped far more often than included
-values.
-
-\paragraph{The finding.} When a question says ``everything except travel,''
-the extractor should produce \texttt{exclusion=travel}. With
-gemini-3.1-flash-lite, it drops the exclusion in 4--40\% of such
-questions (4\% in healthcare, 35--40\% in the other three domains). The same category is extracted correctly 100\% of the time when
-the question asks \emph{for} it rather than \emph{excluding} it
-(Table~\ref{tab:exclusion}).
-
-\begin{table}[t]
-\centering
-\caption{Exclusion-drop rates by domain (gemini-3.1-flash-lite, pooled
-across three runs). The included-value column is the same categories in
-non-negated questions.}
-\label{tab:exclusion}
-\small
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Domain & Excluded dropped & Included wrong & Difference [95\% CI] \\
-\midrule
-Finance     & 39/111 (35\%) & 0/111 (0\%) & 0.35 [0.21, 0.49] \\
-Retail      & 39--40/105 (37--38\%) & 0/104 (0\%) & 0.37--0.38 \\
-Healthcare  & 5/112 (4\%)  & 0/114 (0\%) & 0.045 [0.009, 0.080] \\
-IT support  & 45--46/116 (39--40\%) & 3/122 (2\%) & 0.36--0.37 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Why it matters.} A dropped exclusion turns ``spending except
-travel'' into ``all spending''---a plausible-looking wrong answer with no
-error signal. The result is that similarity correctly identifies the right
-template, the guard correctly matches the signature, and the cache still
-serves wrong SQL because the exclusion was lost during extraction.
-
-\paragraph{Prompt sensitivity.} An unrelated change to the extraction
-prompt's period section doubled the exclusion-drop rate in one experiment
-(Section~13 of the study log). This suggests the asymmetry is a side effect of how the model
-distributes attention across the prompt, not a reliable model property.
-
-\paragraph{Caveat.} This is primarily a small-model effect.
-Gemini-3.5-flash (a frontier model at higher cost) dropped zero excluded
-values in finance, retail and healthcare. The hazard is real for
-cost-sensitive deployments that use smaller extraction models.
-
-% ============================================================
-\section{Guard Results on Human Questions}
+\section{An extracted full signature on people's wording}
 \label{sec:guard}
 
-The structured guard extracts a signature from the incoming question---
-operation (sum, count, average), measure (what is being measured),
-grouping (how results are grouped) and exclusion (what is excluded)---and
-reuses a cached entry only if the signature matches. This is the design
-described by \citet{rathore2026cogni} and
-\citet{bindschaedler2026semantic}. We test it on 480 human-written
-questions with two extractor vendors.
+\paragraph{Design.} The cache extracts, in the same call as the values, a
+signature: the operation (sum, count, average, maximum, rate, list, rank,
+difference), the measure, the grouping and the exclusion. Measures and
+groupings come from a closed list per domain with every known wording, as a
+semantic layer would define them. A cached template is reused only if the
+slots, the signature and a negation cue all agree; similarity on the masked
+question only shortlists candidates at 0.50 and breaks ties
+(Figure~\ref{fig:guard-design}). The 0.50 floor is the lower bound of a
+production cache's reference band \cite{singh2026semantic}.
 
-\paragraph{Results.} Table~\ref{tab:guard} shows correct reuse and wrong
-reuse rates by domain and vendor. For comparison, an exact-key cache
-(reuse only when the question string matches exactly) achieves 0--4\%
-correct reuse.
+\paragraph{How the design was reached.} Our first guard, modelled on these
+designs \cite{rathore2026cogni, bindschaedler2026semantic}, recorded the
+operation, the exclusion and the direction of money flow, but left the
+measure and the grouping to similarity. On
+synthetic held-out wording it held in only one of four domains
+(\cl{verdict-H-S}{partially (1/4)} with Gemini; \cl{verdict-H-S-O}{partially
+(1/4)} with OpenAI), because similarity confused visits with no-shows and
+teams with services. The full signature closes that gap. Its definitions
+were piloted on the synthetic data, then frozen before any human-written
+question was read.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[node distance=0.35cm,
+  box/.style={draw=axisc, rounded corners=3pt, minimum height=1.1cm, text width=2.4cm,
+              align=center, font=\scriptsize, fill=white, text=ink},
+  key/.style={box, fill=s1!8},
+  arr/.style={-{Stealth[length=4pt]}, draw=ink2, line width=0.6pt},
+  note/.style={font=\scriptsize, text=ink2, align=center}]
+\node[box, text width=1.6cm] (q) {Question};
+\node[key, right=of q, text width=3.4cm] (x) {One LLM call: the values (a period as a \emph{label}; dates computed in code) and the signature (operation, measure, grouping, exclusion)};
+\node[box, right=of x] (s) {Shortlist: similarity of the masked question $\geq 0.50$};
+\node[key, right=of s] (g) {Guards: same slots, same signature, negation cue};
+\node[box, above right=0.1cm and 0.5cm of g, text width=2.2cm] (r) {Reuse the cached template with the new values};
+\node[box, below right=0.1cm and 0.5cm of g, text width=2.2cm] (n) {Generate fresh SQL};
+\draw[arr] (q) -- (x);
+\draw[arr] (x) -- (s);
+\draw[arr] (s) -- (g);
+\draw[arr] (g) -- node[note, above, sloped] {all agree} (r);
+\draw[arr] (g) -- node[note, below, sloped] {any differs} (n);
+\node[note, below=0.3cm of x, text width=4.2cm] {Where it still fails: a value read wrong, almost always a period (Section~\ref{sec:periods})};
+\end{tikzpicture}}
+\caption{The full-signature cache tested here. The design is prior art
+\cite{rathore2026cogni, bindschaedler2026semantic}; we measure it.}
+\label{fig:guard-design}
+\end{figure}
+
+\paragraph{Results.} On the \cl{meaning-y}{468} questions that keep their
+meaning, the cache never reused the wrong template, with either extractor,
+in any run or embedder. It reused \cl{fullsig-correct-all}{0.80--0.97} of all
+questions correctly, against \cl{exact-key-all}{0.01--0.33} for the
+exact-key cache (Table~\ref{tab:guard}). The wrong template was reused for
+only \cl{wrong-template-n}{2} questions, both of whose writers had changed
+the meaning (``How many visited downtown clinic last quarter?'', written for
+visits \emph{excluding} Downtown; ``What is the revnue for this month so
+far?'', written for net sales). Every other wrong reuse used the right
+template with a wrong value: a misread period, except one question that
+asked about 4 days where its specification said 4 hours.
 
 \begin{table}[t]
 \centering
-\caption{Guard performance on 480 human-written questions, by domain and
-extractor vendor. Correct reuse: fraction of meaning-preserving questions
-served from cache. Wrong reuse: fraction served with a wrong template.
-Ranges span three repeat runs $\times$ four embedders.}
+\caption{The full-signature cache on people's wording, at the 0.50 floor.
+Ranges are over 3 runs $\times$ 4 registered embedders; wrong reuses are
+counts out of about 100--120 reuses per domain, with wrong-template reuses
+in brackets. A run holds when its false share is at most 1\% and its correct
+reuse is at least the exact-key cache's plus 0.10, in all four embedders;
+the hypothesis (HQ-F) holds in a domain where at least two of three runs
+hold.}
 \label{tab:guard}
 \small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Domain & \multicolumn{2}{c}{Correct reuse (\%)} & \multicolumn{2}{c}{Wrong reuse (\%)} \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-5}
-       & Gemini & OpenAI & Gemini & OpenAI \\
+& \multicolumn{2}{c}{gemini-3.1-flash-lite} & \multicolumn{2}{c}{gpt-6-luna} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Domain & Correct reuse & Wrong reuses & Correct reuse & Wrong reuses \\
 \midrule
-Finance    & 100      & 98--99 &  0     & 0.4   \\
-Retail     & 94--100  & 85--88 & 0--5.7 & 2.1--2.6 \\
-Healthcare & 90--98   & 91--100 & 0.4--7.6 & 0--8.8 \\
-IT support & 88--98   & 77--87 & 0--11.8 & 0--13.4 \\
+Finance & \cl{t4-flash-lite-finance-correct}{0.93} & \cl{t4-flash-lite-finance-wrong}{8} (\cl{t4-flash-lite-finance-tpl}{0}) & \cl{t4-gpt-6-luna-finance-correct}{0.81--0.83} & \cl{t4-gpt-6-luna-finance-wrong}{1} (\cl{t4-gpt-6-luna-finance-tpl}{0}) \\
+Retail & \cl{t4-flash-lite-retail-correct}{0.97} & \cl{t4-flash-lite-retail-wrong}{0--1} (\cl{t4-flash-lite-retail-tpl}{0--1}) & \cl{t4-gpt-6-luna-retail-correct}{0.84--0.85} & \cl{t4-gpt-6-luna-retail-wrong}{0--2} (\cl{t4-gpt-6-luna-retail-tpl}{0--1}) \\
+Healthcare & \cl{t4-flash-lite-healthcare-correct}{0.88--0.89} & \cl{t4-flash-lite-healthcare-wrong}{7--8} (\cl{t4-flash-lite-healthcare-tpl}{1}) & \cl{t4-gpt-6-luna-healthcare-correct}{0.80--0.81} & \cl{t4-gpt-6-luna-healthcare-wrong}{3--5} (\cl{t4-gpt-6-luna-healthcare-tpl}{1}) \\
+IT support & \cl{t4-flash-lite-it_support-correct}{0.85--0.86} & \cl{t4-flash-lite-it_support-wrong}{4} (\cl{t4-flash-lite-it_support-tpl}{0}) & \cl{t4-gpt-6-luna-it_support-correct}{0.81--0.82} & \cl{t4-gpt-6-luna-it_support-wrong}{0--1} (\cl{t4-gpt-6-luna-it_support-tpl}{0}) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize Exact-key cache, correct reuse (flash-lite runs): finance
+\cl{t4-flash-lite-finance-exact}{0.17--0.25}, retail
+\cl{t4-flash-lite-retail-exact}{0.08--0.23}, healthcare
+\cl{t4-flash-lite-healthcare-exact}{0.22--0.33}, IT support
+\cl{t4-flash-lite-it_support-exact}{0.01--0.10}.\par}
+\end{table}
+
+\paragraph{Verdicts.} The primary hypothesis held partially: with
+flash-lite in \cl{hqf-holds-flash-lite}{1} domain
+(\cl{hq-f-domains-flash-lite}{retail}) and with gpt-6-luna in
+\cl{hqf-holds-gpt-6-luna}{2} (\cl{hq-f-domains-gpt-6-luna}{finance and
+retail}); it is extractor-independent in retail only. The first guard, on
+the same questions, held in \cl{hqs-holds-flash-lite}{0} domains with
+flash-lite and \cl{hqs-holds-gpt-6-luna}{1} with gpt-6-luna. At about 100
+reuses per domain the 1\% bar resolves to a single question, and several
+verdicts turn on one wrong reuse; a domain with one wrong reuse is a
+borderline pass or fail, not a clean one.
+
+\paragraph{Sensitivity.} As registered, the hypotheses were re-run without
+copied questions and without the \cl{meaning-n}{12} meaning-changed ones.
+Without copied questions, gpt-6-luna's HQ-F holds in
+\cl{hq-f-domains-gpt-6-luna-copied}{retail} only. Without meaning-changed
+questions, it holds in \cl{hq-f-domains-gpt-6-luna-meaning}{finance, retail
+and IT support}, and the first guard holds with flash-lite in
+\cl{hq-s-domains-flash-lite-meaning}{IT support}.
+
+% ============================================================
+\section{What remains: period semantics}
+\label{sec:periods}
+
+On synthetic wording, labelling the period and computing its dates in code
+removed every date error: \cl{relative-period-errors}{0} errors in
+\cl{relative-extractions}{15,411} extractions across the four domains and
+three runs. On people's wording the pre-registered hypothesis (HQ-D) failed:
+period errors in \cl{hqd-flash-lite}{4.2--4.4}\% of questions with
+flash-lite and \cl{hqd-gpt-6-luna}{13.3--14.2}\% with gpt-6-luna.
+Table~\ref{tab:periods} lists the causes. None is random.
+
+\begin{table}[t]
+\centering
+\caption{Period errors on people's wording, by cause (\cl{hqd-cause-all}{84}
+questions; one belongs to two groups).}
+\label{tab:periods}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.6cm}c>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Cause & Questions & Extractor & Effect in the cache \\
 \midrule
-\multicolumn{5}{l}{\textit{Exact-key baseline: 0--4\% correct reuse across all domains}} \\
+A month or quarter with no year (``back in Q3'') & \cl{hqd-cause-missing-year}{62} & gpt-6-luna & a miss \\
+``The past year'' for a rolling 12 months & \cl{hqd-cause-past-year}{12} & both & a wrong answer \\
+Explicit dates the period labels cannot express & \cl{hqd-cause-explicit}{9} & mostly flash-lite & a wrong answer \\
+Other (``on Monday and Tuesday''; no period) & \cl{hqd-cause-other}{2} & flash-lite; both & a miss \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Where the guard leaks.} Every wrong reuse on held-out wording
-was traced to its cause:
+\paragraph{``The past year''.} Writers used ``the past year'', ``over the
+last year'' and ``the past full year'' for a rolling 12-month period, as in
+``Who are the 5 merchants I spent the most money with over the past year?''.
+Both extractors read the calendar year 2025, as the prompt's definition of
+``last year'' says to. The phrase has both readings, and the meaning check
+accepted it as the same meaning, which was lenient.
 
-\begin{itemize}[leftmargin=*,itemsep=1pt]
-\item \textbf{Retail:} ``units sold'' was read as a sum in 52 extractions
-      and a count in 59 extractions. When the extractor guesses wrong, the
-      signature matches the wrong template.
-\item \textbf{Healthcare:} ``clinic visits'' was labeled ``inbound'' in
-      83 of 114 extractions. The remaining errors are from templates that
-      share a signature by design (visits $\leftrightarrow$ no-shows).
-\item \textbf{IT support:} ``top teams'' and ``top services'' have the
-      same extracted signature by design. No extraction error is needed
-      for this false match.
-\end{itemize}
+\paragraph{Explicit dates.} The specification sheet showed each period's
+dates, and some writers copied them: ``during the week of October 19--25,
+2026'', which flash-lite read as October~1--27; ``from October 28, 2025,
+through October 27, 2026'', read as January~1 to October~27, 2026; and ``for
+July 28 to October 27''. The period labels have no kind for an explicit range,
+so the extractor picks the nearest one. Part of this group is an artefact of
+showing dates on the sheet.
 
-\paragraph{Comparison with prior evaluations.} COGNI reports zero false
-hits on 200 queries constructed by its authors
-\cite{rathore2026cogni}. Bindschaedler reports 82\% hits with zero false
-hits on 1,395 queries including 10 manually authored paraphrases per
-intent \cite{bindschaedler2026semantic}. Our evaluation differs in that
-the question writers never saw the templates, and the results show
-domain-specific failure modes that constructed queries may not surface.
+\paragraph{A year left implicit.} gpt-6-luna returned no year for ``Q3'' or
+``in September'', and the resolver dropped the period, so the cache missed
+rather than erring. An exploratory fix (the latest such month or quarter that
+has begun by the reference date) left \cl{hqd-yearfix-gpt-6-luna}{5--8}
+period errors per run (\cl{hqd-yearfix-gpt-6-luna-pct}{1.0--1.7}\%) and
+raised gpt-6-luna's correct reuse to \cl{yearfix-gpt-correct}{0.88--0.98};
+HQ-F would then hold in \cl{hqf-holds-gpt-6-luna-yearfix}{3} domains. The
+registered verdicts stand.
 
 % ============================================================
-\section{What the Guard Cannot Catch}
-\label{sec:residual}
+\section{The exclusion-drop asymmetry}
+\label{sec:exclusion}
 
-Two classes of queries defeat every design tested in this study:
+\paragraph{The finding.} When a question excludes a value (``everything
+except travel''), the extractor must return it as an exclusion. Under the
+relative-period prompt, gemini-3.1-flash-lite dropped the excluded value in
+\cl{g3-three-domains-pct}{35--40}\% of such questions in three domains and
+\cl{g3-healthcare-pct}{4}\% in healthcare, while it extracted the same values
+almost perfectly when the question asked \emph{for} them
+(Table~\ref{tab:exclusion}). A dropped exclusion turns ``spending except
+travel'' into ``all spending'': a plausible answer with no error signal. The
+pre-registered hypothesis that the drop is asymmetric (G3) held:
+\cl{verdict-G3}{generalises (3/3)}.
 
+\begin{table}[t]
+\centering
+\caption{Excluded values dropped by gemini-3.1-flash-lite on synthetic
+questions, per run (a range gives the minimum and maximum over three runs).
+Included: the same values in questions that ask for them.}
+\label{tab:exclusion}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{Relative-period prompt} & Absolute-date prompt & With signature block \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}
+Domain & Excluded dropped & Included wrong & Excluded dropped & Excluded dropped \\
+\midrule
+Finance & \cl{g3-finance-ex}{39}/\cl{g3-finance-exn}{111} & \cl{g3-finance-inc}{0}/\cl{g3-finance-incn}{111} & \cl{abs-finance-ex}{22--23} & \cl{sig-flash-lite-finance-ex}{0} \\
+Retail & \cl{g3-retail-ex}{39--40}/\cl{g3-retail-exn}{105} & \cl{g3-retail-inc}{0}/\cl{g3-retail-incn}{104} & \cl{abs-retail-ex}{35--36} & \cl{sig-flash-lite-retail-ex}{0} \\
+Healthcare & \cl{g3-healthcare-ex}{5}/\cl{g3-healthcare-exn}{112} & \cl{g3-healthcare-inc}{0}/\cl{g3-healthcare-incn}{114} & \cl{abs-healthcare-ex}{9--11} & \cl{sig-flash-lite-healthcare-ex}{0} \\
+IT support & \cl{g3-it_support-ex}{45--46}/\cl{g3-it_support-exn}{116} & \cl{g3-it_support-inc}{3}/\cl{g3-it_support-incn}{122} & \cl{abs-it_support-ex}{45} & \cl{sig-flash-lite-it_support-ex}{4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{It depends on the prompt.} The rate moves when unrelated parts of
+the prompt change. Between the absolute-date and the relative-period prompts,
+which differ only in how they ask for the period, finance's drop rose from
+\cl{abs-finance-ex}{22--23} to \cl{g3-finance-ex}{39} of
+\cl{g3-finance-exn}{111}, retail's rose slightly, healthcare's fell, and IT
+support's barely moved. Asking for the operator signature in the same call
+nearly removed the drop: at most \cl{sig-flash-lite-ex-max}{4} of
+\cl{sig-flash-lite-exn-range}{105--116} per domain with flash-lite, and
+\cl{sig-gpt-6-luna-finance-ex}{0--1}, \cl{sig-gpt-6-luna-retail-ex}{0},
+\cl{sig-gpt-6-luna-healthcare-ex}{0--1} and
+\cl{sig-gpt-6-luna-it_support-ex}{10} of
+\cl{sig-gpt-6-luna-it_support-exn}{116} with gpt-6-luna, whose IT support
+figure is confounded by a prompt defect that never mapped ``critical'' to
+priority P1. These comparisons were observed, not pre-registered, and we did
+not study the mechanism.
+
+\paragraph{It is mainly a small-model effect.} gemini-3.5-flash, a stronger
+and costlier model, dropped \cl{flash35-finance-ex}{0} excluded values in
+finance, \cl{flash35-retail-ex}{0} in retail and
+\cl{flash35-healthcare-ex}{0} in healthcare; its IT support figure has the
+same prompt defect. On people's wording, under the full-signature prompt,
+both extractors' exclusion field agreed with the reference on
+\cl{excludes-agreement}{99.2--100.0}\% of questions.
+
+\paragraph{A rule-based check helps, and is incomplete.} A negation-cue check
+(reuse only if the cached and new questions both contain an exclusion cue, or
+neither does) removed the exclusion-driven wrong reuses on synthetic wording
+with both vendors (\cl{verdict-H-N}{generalises (3/3)} and
+\cl{verdict-H-N-O}{generalises (3/3)}). On people's wording its English cue
+list caught \cl{hqc-caught}{27} of \cl{hqc-total}{36} exclusions
+(\cl{hqc-share}{75}\%), missing ``leave out'', ``besides'', ``non-P1'' and
+``weren't P3''.
+
+% ============================================================
+\section{Recommendations for practitioners}
+\label{sec:practice}
+
+Each recommendation follows from a result above and inherits its scope.
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-\item \textbf{Rolling dates.} ``The past year'' could mean the rolling 12
-      months or the calendar year. The extracted period label is the same;
-      the SQL is different. Neither similarity nor the signature
-      distinguishes them.
-
-\item \textbf{Explicit date ranges.} ``From January~15 to March~1'' is a
-      specific interval that no relative label captures. The guard's
-      signature has no slot for arbitrary date ranges.
+\item \textbf{Do not gate SQL reuse on a similarity threshold.} One threshold
+      reused at most \cl{global-max}{7.5}\% of queries safely in every
+      setting tested (Section~\ref{sec:thresholds}).
+\item \textbf{Match on an extracted operator signature over a semantic
+      layer, and use similarity only to shortlist.} On people's wording this
+      removed wrong-template reuse (Section~\ref{sec:guard}).
+\item \textbf{Treat periods as structured values.} Let the model label the
+      period and compute the dates in code; give the schema a kind for
+      explicit ranges; decide and state how ``the past year'' is read; and
+      resolve a month without a year deliberately (Section~\ref{sec:periods}).
+\item \textbf{Ask for exclusions explicitly, and keep a negation-cue check.}
+      A small extractor drops them under some prompts
+      (Section~\ref{sec:exclusion}).
+\item \textbf{Test with questions written by people who did not write your
+      templates.} The failure modes on people's wording differed from those
+      on synthetic wording.
 \end{enumerate}
 
-\noindent
-Relative period labels (``this month,'' ``last quarter'') \emph{did}
-remove every period error in extraction: zero errors in 15,411
-extractions across all domains and runs. The fix is effective for the
-common case but does not cover the long tail of date expressions.
-
 % ============================================================
-\section{Related Work}
+\section{Related work}
 \label{sec:related}
 
 \paragraph{Semantic caching.} GPTCache \cite{bang2023gptcache} established
-the embed-search-reuse pattern. MeanCache \cite{gill2025meancache} argues
-existing caches give ``unacceptable false hit-and-miss rates'' and adds
-context chains. vCache \cite{schroeder2026vcache} learns per-entry
-thresholds; our oracle bound (Section~\ref{sec:oracle}) shows this
-direction has a low ceiling for text-to-SQL. Category-aware thresholds
-\cite{wang2025category} and LLM judges \cite{singh2026krites} also operate
-on scalar similarity and fall under the same bound.
+the embed-search-reuse pattern. MeanCache \cite{gill2025meancache} reports
+``unacceptable false hit-and-miss rates'' in existing caches. vCache \cite{schroeder2026vcache}
+learns a threshold for each cached prompt with a user-set error bound; our
+oracle bounds such methods at zero error only. Category-aware caching
+proposes a threshold per category \cite{wang2025category}, a special case of
+a per-entry threshold. Krites \cite{singh2026krites} adds an asynchronous LLM
+judge that reads the new prompt, the cached prompt and the cached answer
+before promoting near-threshold matches, so it is not bounded by a
+similarity score. Fine-tuned domain embeddings are another direction
+\cite{gill2025domain}; we tested only off-the-shelf models.
 
-\paragraph{Structured guards.} COGNI \cite{rathore2026cogni} gates reuse
-on conjunctive checks including entity overlap, intent and polarity.
-Bindschaedler \cite{bindschaedler2026semantic} matches on exact OLAP
-intent signatures. AWS \cite{brukau2026aws} validates extracted parameter
-formats. Our study tests this design class on held-out human wording and
-reports the domain-specific failure modes.
+\paragraph{Structured reuse for analytics.} COGNI \cite{rathore2026cogni}
+gates reuse on similarity, entity overlap, intent, polarity and freshness,
+and reports zero false hits on \ext{200} queries built adversarially from
+\ext{50} seeds. Bindschaedler \cite{bindschaedler2026semantic} reuses only on
+exact LLM-extracted OLAP intent signatures and reports an \ext{82}\% hit rate
+with zero false hits on \ext{1,395} controlled queries; its error categories
+include time references but not negation. TeCoD \cite{jivani2026tecod} uses
+templates to constrain generation rather than to skip it; its
+cosine-similarity baseline selects the right template for \ext{63.5}\% of
+BIRD questions where one exists,
+and it finds that ``the bulk of the error is due to the wrong literal
+generation even after matching with the correct template''. Our results
+agree: once an extracted signature fixes the template, the values, above all
+periods, carry the remaining error. The AWS design
+\cite{brukau2026aws} reports latency and hit rate but not accuracy; we
+measure the false-reuse rate for this design class.
 
-\paragraph{Near-miss queries.} TeCoD \cite{jivani2026tecod} finds that
-cosine-threshold template selection performs poorly (63.5\% selection
-accuracy on BIRD) and that ``the bulk of the error is due to the wrong
-literal generation even after matching with the correct template.'' This
-is consistent with our finding that template matching works but parameter
-extraction is fragile.
+\paragraph{Embedding blind spots and adversarial failure.} Universal text
+embeddings often treat negated pairs as similar \cite{cao2025negation}, which
+matches our similarity-side near-misses (``spend on a category'' against
+``everything except'' it). The extraction-side drop of
+Section~\ref{sec:exclusion} is a separate failure of a generative extractor.
+Similarity locality also makes caches vulnerable to deliberate key collisions
+\cite{zhang2026cacheattack}, and query embeddings can discard the
+information needed to tell valid hits from invalid ones
+\cite{zhang2026validity}; our results show the same structural failure in
+ordinary traffic.
 
-\paragraph{Embedding blind spots.} Negation blindness in text embeddings
-\cite{cao2025negation} is the mechanism behind our exclusion-drop
-finding: the extractor's embedding-based attention gives less weight to
-negation cues. CacheAttack \cite{zhang2026cacheattack} shows that
-similarity locality conflicts with collision resistance, achieving 86\%
-hijack rates. The theoretical argument that embeddings can discard the
-information needed for valid cache hits is made by
-\citet{zhang2026validity}.
-
-\paragraph{Operational evaluation.} \citet{baral2026operational} argue
-that ``models with the highest PR-AUC are often the worst in
-operation''---threshold-invariant metrics mask operational failures. Our
-reporting of correct reuse at fixed false-reuse budgets follows their
-recommendation.
+\paragraph{Evaluation.} \citet{baral2026operational} show that ``models with
+the highest PR-AUC are often the worst in operation'', because
+threshold-free ranking metrics hide whether scores are usable at the
+operating threshold. We report correct reuse at fixed false-reuse budgets,
+the operating points a deployed cache uses, alongside AUC.
 
 % ============================================================
 \section{Limitations}
 \label{sec:limitations}
 
-\textbf{Scope.} Four analytics domains, one language (English), one
-question shape (single-table aggregation queries). Multi-table joins,
-subqueries and non-aggregation queries are not covered.
-
-\textbf{Extractors.} Both extractors are frontier LLMs (Gemini flash-lite,
-OpenAI gpt-6-luna). Traditional NER or smaller models may behave
-differently. The exclusion-drop asymmetry was not tested on non-LLM
-extractors.
-
-\textbf{No production traffic.} All questions are either template-generated
-(synthetic) or volunteer-written (human). Neither represents the
-distribution of a production analytics tool. The guard's performance on
-production traffic is an open question.
-
-\textbf{Model breadth vs.\ depth.} We tested 15 models but all on the
-same task. Four or five models spanning open and commercial publishers
-would have supported the same conclusions. The additional 10 models
-confirm universality but the marginal value of each additional model is
-small.
-
-\textbf{Pre-registration.} Pre-registration is evidence of discipline, not
-proof of correctness. It prevents post-hoc threshold tuning and selective
-reporting, but the pre-registered decision rules themselves could be poorly
-chosen.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Labels, not executed SQL.} Correctness is equivalence of intent
+      and normalised parameters; no SQL was generated or executed, and the
+      study did not compare the cache with fresh generation, which might make
+      some of the same period errors.
+\item \textbf{Synthetic schemas and templates.} One author wrote every
+      template; each domain has one schema and one reference date; questions
+      are single-intent analytical questions. Templated wording makes
+      matching easier, and its rephrasings may make the inversion more likely
+      than real traffic would; the held-out split and the human questions
+      address this in part.
+\item \textbf{The human questions.} Three writers worked from one sheet that
+      showed exact dates; a person writing from a specification writes
+      differently from one asking freely. The meaning check was not blind and
+      was lenient on ``the past year''. Every question has a cached match;
+      real traffic has questions with none, which a guard must reject.
+\item \textbf{Models and settings.} The embedders are a convenience sample of
+      off-the-shelf models; the two extractors are low-cost models run with
+      different settings; the negation cue list is English only.
+\item \textbf{Statistical resolution.} At about 100 reuses per domain, the
+      1\% bar resolves to a single question.
+\item \textbf{Not measured.} Per-entry methods at a non-zero error rate, LLM
+      judges, trained matchers and fine-tuned embedders; and the cost
+      break-even of the guarded designs, which was registered to be reported
+      and has not been.
+\end{itemize}
 
 % ============================================================
 \section{Conclusion}
 
-The threshold-tuning direction for text-to-SQL semantic caching has a hard
-ceiling. An oracle per-entry threshold recovers at most 6--17\% of
-reusable queries at zero false reuse, across 15 embedding models spanning
-five years. The information needed to distinguish safe from unsafe reuse is
-not in the similarity score.
+Similarity is the wrong signal for deciding when a text-to-SQL cache may
+reuse a query. On people's wording it barely separates a rewording from a
+period change, and a single threshold reuses almost nothing safely. A
+per-entry threshold chosen with perfect knowledge does better on varied
+wording but stays far below what could be reused. An extracted signature over
+a closed vocabulary removes wrong-template reuse on people's questions. What
+it leaves is time: a rolling year read as a calendar year, a date range the
+labels cannot hold, a year left implicit. Making period semantics explicit is
+the open problem.
 
-Structured guards that match on extracted signatures---a design proposed by
-\citet{rathore2026cogni} and \citet{bindschaedler2026semantic}---achieve
-77--100\% correct reuse on human-written questions. The guard leaks are
-domain-specific and traceable to extraction ambiguity, not to the guard
-design itself.
+\paragraph{Use of AI tools.} The author used Claude Code (Anthropic), an AI
+coding assistant, throughout this study: to write the data-generation,
+extraction and evaluation code; to run the evaluations on the open embedding
+models; to help search the literature; to label the writers' questions for
+meaning, a labelling the author then reviewed; and to draft the study log and
+this paper. The research question, hypotheses and decision rules were
+developed with the assistant and frozen before each run. The author ran all
+paid model calls, recruited the question writers, and reviewed, edited and
+verified the assistant's output. Every result in this version is
+recomputed from the released files by \texttt{verify\_claims.py --paper}.
+The language and
+embedding models evaluated here are the study's subjects, not assistants.
+The author takes full responsibility for the content.
 
-The residual risk is date semantics. Rolling periods and explicit date
-ranges produce wrong SQL that no design tested here catches. This is the
-open problem.
-
-\paragraph{Reproducibility.} The dataset (480 human-written questions,
-four domains), all model outputs, extraction results and evaluation code
-are available at
+\paragraph{Data and code.} The datasets (including the
+\cl{questions-total}{480} human-written questions), every model output, the
+evaluation code and the full study record are at
 \url{https://github.com/rbobba/semantic-cache-inversion}.
-The \texttt{verify\_claims.py} script recomputes every number cited in the
-study log from the files on disk.
+\texttt{verify\_claims.py} recomputes the study log's results tables and
+headline sentences from the files; with \texttt{--paper} it recomputes every
+number in this paper; and \texttt{figures/make\_figures.py --check} confirms
+that every figure and generated table matches the data.
+
+\paragraph{Version history.} Version 2 corrects version 1. Version 1
+reported, under the heading of the human-written questions, the results of
+the first guard on synthetic held-out questions; described the oracle bound
+as a share of reusable rather than of all queries, stated its definition with
+the highest instead of the lowest zero-false-reuse threshold, and reported it
+on templated wording only; and included a template-cache figure that the
+study log identifies as inflated by the templated dataset. It also mislabelled
+14 models as 15, misattributed comparison~A's range, misdescribed four cited
+works, and used an invented date example. Every correction is listed in
+\texttt{paper/ERRATA.md}.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
@@ -550,105 +778,31 @@ study log from the files on disk.
 % ============================================================
 \clearpage
 \appendix
-\section{Full Oracle Bound Table}
+
+\section{Thresholds on finance v1, per configuration}
 \label{app:oracle}
 
-Table~\ref{tab:oracle-full} shows the oracle bound for all 15 models on
-the finance dataset.
-
 \begin{table}[h]
 \centering
-\caption{Correct reuse at zero false reuse (\%), all 15 models.}
+\caption{Correct reuse at zero false reuse on finance v1, as a percentage of
+all queries; \cl{v1-possible}{53.2}\% could be reused. Global: one threshold.
+Oracle: the per-entry threshold chosen with the labels.}
 \label{tab:oracle-full}
 \small
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Model (year) & Global & Oracle & Template & split\_full \\
-             & thresh.\ & per-entry & (oracle) & (oracle) \\
-\midrule
-all-MiniLM-L6-v2 (2021)           & 0.8 &  7.1 & 97.3 & 21.3 \\
-all-mpnet-base-v2 (2021)           & 1.8 &  6.6 & 96.2 & 21.5 \\
-e5-base-v2 (2023)                  & 0.9 &  8.1 & 97.3 & 21.4 \\
-bge-base-en-v1.5 (2023)            & 0.5 &  8.1 & 97.3 & 21.8 \\
-text-embedding-3-small (2024)      & 0.2 &  6.4 & 97.3 & 21.4 \\
-text-embedding-3-large (2024)      & 1.2 &  9.8 & 97.3 & 22.5 \\
-mxbai-embed-large-v1 (2024)        & 0.6 & 10.6 & 100.0 & 22.6 \\
-snowflake-arctic-embed (2024)      & 2.1 & 10.7 & 97.3 & 22.4 \\
-text-embedding-004 (2024)          & 0.5 &  9.3 & 97.3 & 24.2 \\
-text-emb-004 SemSim (2024)         & 1.1 & 11.0 & 97.3 & 27.3 \\
-voyage-3-large (2025)              & 1.1 & 14.4 & 100.0 & 27.2 \\
-voyage-3.5 (2025)                  & 0.6 & 11.4 & 100.0 & 24.9 \\
-gemini-embedding-001 (2025)        & 0.2 & 10.2 & 100.0 & 32.0 \\
-Qwen3-Embedding-0.6B (2025)        & 1.1 & 11.2 & 97.3 & 21.5 \\
-voyage-4 (2026)                    & 6.3 & 16.8 & 97.3 & 30.0 \\
-\midrule
-\textit{Range} & \textit{0.2--6.3} & \textit{6.4--16.8}
-               & \textit{96.2--100.0} & \textit{21.3--32.0} \\
-\bottomrule
-\end{tabular}
+\input{data/tab_oracle_v1.tex}
 \end{table}
 
-\section{Comparison A Across Domains}
+\section{Comparison A, per configuration and domain}
 \label{app:comp-a}
 
-Comparison~A measures: for each cached entry, does the period swap score
-higher than the best rewording? Table~\ref{tab:comp-a} shows the rate
-across four domains for representative models.
-
 \begin{table}[h]
 \centering
-\caption{Comparison~A: fraction of cached entries where the period swap
-outscores the best rewording (higher = worse for caching). Four
-representative models shown; all 15 behave similarly.}
+\caption{Share of cached questions whose one-word period swap scores at or
+above the best differently worded correct question (four-domain data,
+templated wording).}
 \label{tab:comp-a}
 \small
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Model & Finance & Retail & Healthcare & IT support \\
-\midrule
-bge-base-en-v1.5    & 0.875 & 0.922 & 0.945 & 0.960 \\
-text-emb-3-large    & 0.945 & 0.984 & 0.972 & 0.992 \\
-gemini-emb-001      & 0.898 & 0.930 & 0.931 & 0.984 \\
-voyage-4            & 0.789 & 0.836 & 0.793 & 0.912 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{AUC on Human Questions}
-\label{app:auc}
-
-Table~\ref{tab:auc} shows the AUC for separating rewordings from period
-changes on 480 human-written questions. All 15 models cluster near the
-coin-toss line (0.50).
-
-\begin{table}[h]
-\centering
-\caption{AUC for rewording vs.\ period-change separation on human
-questions. An AUC of 0.50 is chance. The pre-registered decision rule
-required all upper confidence bounds below 0.80; this holds.}
-\label{tab:auc}
-\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Model & AUC & 95\% CI \\
-\midrule
-all-MiniLM-L6-v2      & 0.526 & [0.449, 0.608] \\
-all-mpnet-base-v2      & 0.522 & [0.443, 0.604] \\
-bge-base-en-v1.5       & 0.580 & [0.507, 0.655] \\
-e5-base-v2             & 0.581 & [0.506, 0.662] \\
-Qwen3-Embedding-0.6B   & 0.595 & [0.519, 0.677] \\
-Snowflake Arctic       & 0.561 & [0.486, 0.639] \\
-mxbai-embed-large      & 0.545 & [0.474, 0.619] \\
-text-embedding-004     & 0.524 & [0.449, 0.602] \\
-text-emb-004 SemSim    & 0.559 & [0.480, 0.639] \\
-gemini-embedding-001   & 0.559 & [0.480, 0.634] \\
-text-embedding-3-small & 0.581 & [0.505, 0.665] \\
-text-embedding-3-large & 0.594 & [0.513, 0.681] \\
-voyage-3-large         & 0.595 & [0.520, 0.672] \\
-voyage-3.5             & 0.550 & [0.475, 0.628] \\
-voyage-4               & 0.595 & [0.528, 0.671] \\
-\bottomrule
-\end{tabular}
+\input{data/tab_comparison_a.tex}
 \end{table}
 
 \end{document}
