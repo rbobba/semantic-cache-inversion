@@ -183,15 +183,12 @@ hashes cited in the log are from that application's repository;
 
 ## Use of AI tools
 
-The author used Claude Code (Anthropic), an AI coding assistant, throughout:
-to write the data-generation, extraction and evaluation code, run the
-open-model evaluations, help search the literature, label the writers'
-questions for meaning (the author reviewed the labels), and draft the study
-log and the paper. The hypotheses and decision rules were developed with the
-assistant and frozen before each run. The author ran all paid model calls,
-recruited the question writers, and reviewed and verified the work;
-`verify_claims.py` recomputes every reported number from the released files.
-The models evaluated in the study are its subjects, not assistants.
+The author used Claude Code (Anthropic), an AI coding assistant, to write the
+code, run the evaluations, help with the literature search, label the
+questions for meaning, and draft the study log and the paper. The hypotheses
+and decision rules were fixed before each run, and the author reviewed and
+verified the work. `verify_claims.py` recomputes every reported number from
+the released files.
 
 ## Citation
 
