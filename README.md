@@ -177,9 +177,21 @@ evidence that each pre-registration came before its results. Frozen sections
 are never edited; later sections correct them, and section 23 records the
 corrections made for version 2. Some frozen sections mention paths from the
 application the study came from, and "the agent", which is the AI coding
-assistant used throughout (the paper's "Use of AI tools" statement says
-how). Commit hashes cited in the log are from that application's
-repository; [COMMIT_MAP.md](COMMIT_MAP.md) maps them to this one.
+assistant used throughout (see [Use of AI tools](#use-of-ai-tools)). Commit
+hashes cited in the log are from that application's repository;
+[COMMIT_MAP.md](COMMIT_MAP.md) maps them to this one.
+
+## Use of AI tools
+
+The author used Claude Code (Anthropic), an AI coding assistant, throughout:
+to write the data-generation, extraction and evaluation code, run the
+open-model evaluations, help search the literature, label the writers'
+questions for meaning (the author reviewed the labels), and draft the study
+log and the paper. The hypotheses and decision rules were developed with the
+assistant and frozen before each run. The author ran all paid model calls,
+recruited the question writers, and reviewed and verified the work;
+`verify_claims.py` recomputes every reported number from the released files.
+The models evaluated in the study are its subjects, not assistants.
 
 ## Citation
 
